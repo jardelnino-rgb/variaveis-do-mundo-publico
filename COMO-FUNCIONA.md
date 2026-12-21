@@ -24,6 +24,12 @@ TikTok @variaveis_do_mundo · Instagram @variaveis_do_mundo · YouTube "Variáve
 
 A tarefa precisa dos conectores ElevenLabs, Buffer e Metricool.
 
+## Para soar natural
+- 5 vozes revezando, uma por vídeo (seção Vozes do `AUTOMACAO.md`).
+- 2 a 4 fotos reais de licença livre (Wikimedia Commons) por vídeo, com crédito na legenda e em `img/creditos.txt`.
+- Abertura e jeito de narrar variando entre vídeos.
+- Horário de publicação com alguns minutos de variação (nunca em ponto).
+
 ## Identidade
 Azul-escuro `#081430` / `#123066` com amarelo `#FFCC00`, fonte Montserrat, globo com ponto de interrogação.
 Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. Vídeo das 18h de 1min05 a 1min15, os de 12h e 21h de 30 a 40 s, gancho nos 2 primeiros segundos e anúncio do próximo vídeo no fim (veja `AUTOMACAO.md`).

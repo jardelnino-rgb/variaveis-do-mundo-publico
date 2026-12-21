@@ -13,7 +13,8 @@ cenas.json pode ser:
      "trilha": "calma|misterio|alegre", "cenas": [...]}
   Campo omitido = escolhido a partir do nome da pasta (cada vídeo sai diferente).
 Cena: {"inicio": "trecho exato do roteiro", "emoji": "🎅", "titulo": "TEXTO", "sub": "opcional", "size": 84,
-       "grafico": opcional, no lugar do emoji}
+       "grafico": opcional, no lugar do emoji,
+       "imagem": opcional, foto de licença livre na pasta (ex.: "img/01.jpg"), no lugar do emoji}
   grafico barras: {"tipo": "barras", "itens": [["Rótulo", 120], ["Outro", 40]]}   (2 a 4 itens, valores >= 0)
   grafico linha:  {"tipo": "linha", "itens": ["1820", "1931", "Hoje"]}            (2 a 5 marcos, da esquerda p/ direita)
   --min 61.5  garante duração mínima do vídeo (a última cena fica mais tempo)
@@ -115,6 +116,20 @@ for c in cenas:
         else: raise SystemExit("tipo de grafico desconhecido (use barras ou linha): " + c["inicio"])
 for c in cenas:
     c["emo"] = emoji_img(c["emoji"]) if c.get("emoji") else None
+    c["img"] = None
+    if c.get("imagem"):
+        caminho = os.path.join(D, c["imagem"])
+        if not os.path.isfile(caminho): raise SystemExit("imagem não encontrada: " + c["imagem"])
+        c["img"] = Image.open(caminho).convert("RGB")
+
+def foto_quadro(img, bw, bh, t, t0):
+    """Recorta a foto para caber em bw x bh, com zoom lento (efeito Ken Burns)."""
+    z = 1.0 + 0.08 * min(1.0, max(0.0, (t - t0) / 6.0))
+    esc = max(bw / img.width, bh / img.height) * z
+    nw, nh = max(bw, int(img.width * esc)), max(bh, int(img.height * esc))
+    r = img.resize((nw, nh), Image.LANCZOS)
+    x0, y0 = (nw - bw) // 2, (nh - bh) // 2
+    return r.crop((x0, y0, x0 + bw, y0 + bh))
 
 C1, C2 = FUNDOS[FUNDO]
 base = Image.new("RGB", (W, H))
@@ -245,15 +260,25 @@ def frame(t):
         ecx, ecy, escala, alinh, ytit = W // 2 + dx, 700, 2.6, "centro", 1120
 
     gr = c.get("grafico")
-    if ESTILO == "cartao" and not gr:
+    foto = c.get("img") if not gr else None
+    if foto is not None:
+        bx0, by0, bx1, by1 = 90 + dx, 330 - dy, W - 90 + dx, (ytit - 50) - dy
+        bw, bh = bx1 - bx0, by1 - by0
+        q = foto_quadro(foto, bw, bh, t, c["t"])
+        mask = Image.new("L", (bw, bh), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, bw - 1, bh - 1], 36, fill=int(255 * p))
+        im.paste(q, (bx0, by0), mask)
+        d = ImageDraw.Draw(im, "RGBA")
+        d.rounded_rectangle([bx0, by0, bx1, by1], 36, outline=AMARELO + (int(200 * p),), width=5)
+    if ESTILO == "cartao" and not gr and foto is None:
         d.rounded_rectangle([120 + dx, 380, 480 + dx, 820], 40, fill=(255, 255, 255, int(22 * p)), outline=AMARELO + (int(200 * p),), width=5)
     if gr:
         d.rounded_rectangle([90 + dx, 330 - dy, W - 90 + dx, (ytit - 50) - dy], 36, fill=(0, 0, 0, int(70 * p)), outline=AMARELO + (int(120 * p),), width=3)
         desenha_grafico(d, gr, p, t, dx, 390 - dy, (ytit - 110) - dy)
-    elif ESTILO == "mapa":
+    elif ESTILO == "mapa" and foto is None:
         r = int(250 * zs)
         d.ellipse([ecx - r, ecy - r, ecx + r, ecy + r], fill=AMARELO + (int(235 * p),))
-    if c["emo"] is not None and not gr:
+    if c["emo"] is not None and not gr and foto is None:
         if ESTILO != "mapa":
             gl = glow(ecx, ecy, 230, int(55 * p))
             im.paste(Image.new("RGB", (W, H), AMARELO), (0, 0), gl)

@@ -8,6 +8,7 @@ Nada aqui depende do PC. O PC pode ficar desligado.
 | Vídeos, roteiros, ferramentas, regras | Este repositório (GitHub, público) |
 | Passo a passo da automação e regras das redes | `AUTOMACAO.md` |
 | Temas já feitos (para não repetir) | `temas-feitos.txt` |
+| Tema anunciado para o próximo vídeo | `proximo-tema.txt` |
 | Foto de perfil | `identidade/foto-perfil-variaveis-do-mundo.png` |
 | Agendamento e publicação | Metricool, marca "Variáveis do Mundo" (brand 9100748, fuso America/Sao_Paulo) |
 | Voz (Liam, ElevenLabs) | Chave guardada no ambiente da nuvem do Claude (não fica no GitHub) |
@@ -26,7 +27,7 @@ Sem ele, o vídeo fica pronto aqui no GitHub, mas é preciso pedir ao Claude par
 
 ## Identidade
 Azul-escuro `#081430` / `#123066` com amarelo `#FFCC00`, fonte Montserrat, globo com ponto de interrogação.
-Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. Vídeos de 1min10 a 1min25.
+Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. Vídeos de 1min05 a 1min15, gancho nos 2 primeiros segundos e anúncio do próximo vídeo no fim (veja `AUTOMACAO.md`).
 
 ## Limites e cuidados
 - Metricool grátis: 20 posts por mês. Um vídeo a cada 2 dias dá cerca de 15. Por isso a automação só faz vídeos (sem carrossel/story).

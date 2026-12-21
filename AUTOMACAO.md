@@ -19,6 +19,13 @@ Formatos de roteiro (escolha um):
 - `comparacao`: dois extremos (o maior vs. o menor, o mais quente vs. o mais frio).
 Varie também o gancho (pergunta, número chocante, "você está fazendo isso errado", desafio) e a chamada final.
 
+## Para ganhar seguidores (vale para todo vídeo)
+- **Gancho nos 2 primeiros segundos**: a 1ª frase já entrega o fato surpresa ou a pergunta, em até 10 palavras, sem aquecimento ("Você já ouviu...", "Hoje vamos falar de..."). Ex.: "O Papai Noel já era vermelho antes da Coca-Cola." O título da 1ª cena mostra a mesma ideia, escrita.
+- **Ritmo**: uma cena nova a cada 4 a 6 segundos. Nada de tela parada por muito tempo; cada frase traz um fato ou explica um porquê, sem enrolação.
+- **Motivo para seguir**: o fim anuncia o próximo vídeo ("No próximo vídeo: por que..."), com o tema gravado em `proximo-tema.txt`. O anúncio tem que ser verdade: o vídeo seguinte é sobre esse tema.
+- **Séries com nome**: cada formato tem um nome fixo, mostrado no `sub` da 1ª cena para quem assiste reconhecer e voltar:
+  `pergunta` → "POR QUÊ?" · `mito` → "MITO OU VERDADE?" · `top3` → "3 COISAS QUE VOCÊ NÃO SABIA" · `linha-do-tempo` → "DE ONDE VEIO?" · `e-se` → "E SE...?" · `comparacao` → "EXTREMOS DO MUNDO".
+
 Visual: no `cenas.json` use o formato com configurações e escolha valores diferentes dos 2 últimos vídeos:
 ```json
 {"estilo": "globo|cartao|mapa|contagem", "fundo": "azul|noite|oceano|violeta",
@@ -65,12 +72,14 @@ Antes do passo de agendar, responda para si: o roteiro é original? Os fatos est
    - Fora do estilo do canal, descarte: política, religião, crimes, tragédias com vítimas, fofoca de famosos, saúde com conselho médico, apostas.
    - Confira em `temas-feitos.txt` que o tema não foi feito. Se nada em alta servir, use uma curiosidade forte e atemporal.
    - Confirme os fatos em pelo menos 2 fontes confiáveis. Anote no resumo final o que estava em alta e por que escolheu o tema.
+   - **Tema prometido**: se `proximo-tema.txt` tiver uma linha com a data de hoje, esse é o tema de hoje (foi anunciado no vídeo anterior). Confira os fatos normalmente. Só troque se ele cair numa regra proibida ou os fatos não se confirmarem, e explique no resumo.
+   - **Tema do próximo vídeo**: escolha também, com as mesmas regras, o tema do vídeo de daqui a 2 dias (diferente do de hoje e dos já feitos). Ele vai no fim do roteiro e no passo 9.
 2. Crie `videos/AAAA-MM-DD-tema-curto/roteiro.txt` (data = dia da publicação):
-   - 1.050 a 1.250 caracteres (narração de 1min10 a 1min25; **tem que passar de 1 minuto**).
-   - 1ª frase: gancho com pergunta. Última: pergunta para comentar + "Segue o Variáveis do Mundo para mais curiosidades!".
+   - 900 a 1.000 caracteres (narração de uns 65 a 75 segundos; **tem que passar de 1 minuto**). Corte enrolação.
+   - 1ª frase: o gancho direto (veja "Para ganhar seguidores"). Penúltima: pergunta genuína para comentar. Última: anúncio do próximo vídeo + convite para seguir, por exemplo "No próximo vídeo: por que o mar é salgado. Segue o Variáveis do Mundo pra não perder!" (varie a frase).
    - Números por extenso quando soarem melhor falados. Só fatos que você tem certeza; na dúvida, corte.
-3. `python3 ferramentas/voz.py videos/<pasta>` → `voz.mp3` e `align.json`. Confira a duração com ffprobe (mínimo 62 s); se ficar curto, aumente o roteiro e gere de novo.
-4. Crie `videos/<pasta>/cenas.json` (8 a 12 cenas). Cada `inicio` é um trecho **exato** do roteiro onde a cena começa; a primeira começa no início do texto. Campos: `emoji` (um só), `titulo` (CAIXA ALTA, curto), `sub` (opcional), `size` (opcional). Veja o exemplo em `videos/2026-12-23-papai-noel/`.
+3. `python3 ferramentas/voz.py videos/<pasta>` → `voz.mp3` e `align.json`. Confira a duração com ffprobe (mínimo 62 s, ideal até 75 s); se ficar curto, aumente o roteiro e gere de novo.
+4. Crie `videos/<pasta>/cenas.json` (12 a 16 cenas, uma nova a cada 4 a 6 segundos; a 1ª com o gancho no `titulo` e o nome da série no `sub`). Cada `inicio` é um trecho **exato** do roteiro onde a cena começa; a primeira começa no início do texto. Campos: `emoji` (um só), `titulo` (CAIXA ALTA, curto), `sub` (opcional), `size` (opcional). Veja o exemplo em `videos/2026-12-23-papai-noel/`.
 5. `python3 ferramentas/render.py videos/<pasta>` → `video.mp4`. Tire 3–4 quadros com ffmpeg e olhe se títulos, legenda e emojis estão certos.
 6. Não envie `voz.mp3`, `align.json` nem `previa_*.png` (o `.gitignore` já ignora). `git add`, commit e `git push` na `main`.
 7. Link do vídeo: `https://raw.githubusercontent.com/jardelnino-rgb/variaveis-do-mundo-publico/<sha do commit>/videos/<pasta>/video.mp4`. Confira com curl que dá 200.
@@ -78,8 +87,8 @@ Antes do passo de agendar, responda para si: o roteiro é original? Os fatos est
    facebookData `{"type":"REEL"}`; instagramData `{"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}`;
    tiktokData `{"privacyOption":"PUBLIC_TO_EVERYONE","title":"<pergunta> <emoji>","isAigc":true}`;
    youtubeData `{"title":"<pergunta> <emoji> #curiosidades","type":"short","privacy":"public","tags":[...],"category":"EDUCATION","madeForKids":false,"isAiGeneratedContent":true}`.
-   Legenda: resumo curto com outras palavras (não copie o roteiro), uma pergunta genuína sobre o tema, um convite simples para seguir (varie a frase) e 3 a 5 hashtags (#curiosidades #vocesabia + 1 a 3 do tema).
-9. Acrescente uma linha em `temas-feitos.txt` (`AAAA-MM-DD | tema | formato | estilo/fundo/legenda/transicao/trilha`), commit e push.
+   Legenda: 1ª linha com o gancho, resumo curto com outras palavras (não copie o roteiro), uma pergunta genuína sobre o tema, um convite simples para seguir que pode citar o próximo tema (varie a frase) e 3 a 5 hashtags (#curiosidades #vocesabia + 1 a 3 do tema).
+9. Acrescente uma linha em `temas-feitos.txt` (`AAAA-MM-DD | tema | formato | estilo/fundo/legenda/transicao/trilha`) e troque todo o conteúdo de `proximo-tema.txt` por uma linha `AAAA-MM-DD | tema` com a data do próximo vídeo (hoje + 2 dias) e o tema anunciado no fim do roteiro. Commit e push.
 10. Antes de agendar, veja com getScheduledPosts se já existe vídeo no mesmo dia; se existir, não agende outro.
 
 Se um passo falhar (voz, GitHub, Metricool), pare e escreva no resumo final o que falhou. Não agende vídeo quebrado.

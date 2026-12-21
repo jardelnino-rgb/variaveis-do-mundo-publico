@@ -1,19 +1,25 @@
-# Automação na nuvem: 3 vídeos por dia
+# Automação na nuvem: 4 vídeos por dia
 
-A tarefa programada roda 3 vezes por dia (9h, 15h e 18h, fuso America/Sao_Paulo) e cada rodada faz **um** vídeo, seguindo estes passos. Tudo roda na nuvem; o PC pode estar desligado.
+A tarefa programada roda 4 vezes por dia (9h, 12h, 15h e 18h, fuso America/Sao_Paulo) e cada rodada faz **um** vídeo, seguindo estes passos. Tudo roda na nuvem; o PC pode estar desligado.
 
 ## Canal
 - **Variáveis do Mundo**: curiosidades que explicam o mundo (ciência, história, natureza, corpo humano, espaço, animais, comida, datas do momento).
 - Português do Brasil, tom leve e animado. Público geral; nada de política, religião, tragédia, saúde com conselho médico ou tema polêmico.
-- Buffer (organização `6b29209370e6287f0d70881a`, fuso `America/Sao_Paulo`): TikTok `6b29230801be4a856c9b46c2` e YouTube `6b2927ce01be4a856c9bac95`, os 3 vídeos do dia. Plano grátis: no máximo 10 posts agendados ao mesmo tempo.
+- Buffer (organização `6b29209370e6287f0d70881a`, fuso `America/Sao_Paulo`): TikTok `6b29230801be4a856c9b46c2` e YouTube `6b2927ce01be4a856c9bac95`, os 4 vídeos do dia. Plano grátis: no máximo 10 posts agendados ao mesmo tempo.
 - Metricool: brand `9100748`, fuso `America/Sao_Paulo`. Plano grátis: 20 publicações por mês, cada rede conta 1. Por isso o Metricool só leva o vídeo das 18h ao **Instagram**, a partir de 1º/1/2027, até 20 por mês. O Facebook não recebe vídeos novos.
 
 ## Horários
 | Rodada | Vídeo | Tipo | Roteiro | Cenas |
 |---|---|---|---|---|
-| 9h | 12:00 | curto | 420 a 500 caracteres (30 a 40 s) | 6 a 9 |
-| 15h | 18:00 | longo | 900 a 1.000 caracteres (65 a 75 s, **mais de 1 minuto**) | 12 a 16 |
-| 18h | 21:00 | curto | 420 a 500 caracteres (30 a 40 s) | 6 a 9 |
+| 9h | 12:00 | curto | 330 a 380 caracteres (23 a 27 s) | 5 a 7 |
+| 12h | 15:00 | curto | 330 a 380 caracteres (23 a 27 s) | 5 a 7 |
+| 15h | 18:00 | longo | 950 a 1.000 caracteres (66 a 70 s, **mais de 1 minuto**) | 12 a 16 |
+| 18h | 21:00 | curto | 330 a 380 caracteres (23 a 27 s) | 5 a 7 |
+
+## Créditos da voz (têm que durar até a renovação)
+- A ElevenLabs renova os créditos em **2027-01-20** (depois, a cada mês na mesma data). A voz custa hoje 0,5 crédito por caractere em qualquer modelo pelo conector, então usamos sempre o `eleven_multilingual_v2`, o de melhor qualidade em português.
+- Gasto planejado por dia: uns 1.030 créditos (1 longo de ~490 + 3 curtos de ~180). Folga fixa: 3.000 créditos.
+- Antes de cada voz, a rodada calcula se cabe (passo 3). Se não couber, o curto não é feito; o longo das 18h só não é feito se o saldo for ficar abaixo da folga.
 
 O vídeo longo é o que conta para monetizar no TikTok (precisa passar de 1 minuto). Os curtos seguem todas as outras regras.
 
@@ -71,13 +77,13 @@ Siga as Diretrizes da Comunidade e as regras de monetização de **YouTube (Prog
 - YouTube madeForKids = false (o canal é para público geral, não infantil).
 
 **Quantidade**
-- No máximo 1 vídeo por horário (12h, 18h e 21h), ou seja 3 por dia. Não poste o mesmo vídeo duas vezes na mesma rede.
+- No máximo 1 vídeo por horário (12h, 15h, 18h e 21h), ou seja 4 por dia. Não poste o mesmo vídeo duas vezes na mesma rede.
 
 **Checagem antes de agendar (passo obrigatório)**
 Antes do passo de agendar, responda para si: o roteiro é original? Os fatos estão confirmados? Algum tema proibido? Título honesto? Sem isca de engajamento? Rótulos de IA marcados? Se qualquer resposta for ruim, corrija; se não der para corrigir, não agende e explique no resumo.
 
 ## Passos
-0. Descubra o horário desta rodada (9h → 12:00, 15h → 18:00, 18h → 21:00). Com `list_posts` do Buffer veja se já existe post agendado ou enviado nesse horário de hoje no TikTok ou no YouTube; com `getScheduledPosts` do Metricool veja se já existe vídeo agendado nesse horário de hoje (rascunho, `draft` true, não conta). Se existir em qualquer um, pare: esse vídeo já existe.
+0. Descubra o horário desta rodada (9h → 12:00, 12h → 15:00, 15h → 18:00, 18h → 21:00). Com `list_posts` do Buffer veja se já existe post agendado ou enviado nesse horário de hoje no TikTok ou no YouTube; com `getScheduledPosts` do Metricool veja se já existe vídeo agendado nesse horário de hoje (rascunho, `draft` true, não conta). Se existir em qualquer um, pare: esse vídeo já existe.
 1. **Siga o que está em alta.** Use a pesquisa na web (WebSearch) para ver o que o Brasil está procurando e comentando nesta semana: assuntos em alta no Google Trends Brasil, notícias de ciência, espaço, natureza, tecnologia e história, datas e eventos do momento (feriados, fenômenos no céu, estações, esportes, lançamentos, filmes e séries populares), e trends de curiosidades no TikTok e YouTube Shorts.
    - Transforme o assunto em alta numa **curiosidade que explica o mundo** (ex.: virou notícia um terremoto → "Por que a terra treme?"; filme de dinossauro em alta → "Como sabemos a cor dos dinossauros?").
    - Fora do estilo do canal, descarte: política, religião, crimes, tragédias com vítimas, fofoca de famosos, saúde com conselho médico, apostas.
@@ -89,8 +95,13 @@ Antes do passo de agendar, responda para si: o roteiro é original? Os fatos est
    - Tamanho pela tabela de Horários. Corte enrolação.
    - 1ª frase: o gancho direto (veja "Para ganhar seguidores"). Penúltima: pergunta genuína para comentar. Última: anúncio do próximo vídeo + convite para seguir (varie a frase).
    - Números por extenso quando soarem melhor falados. Só fatos que você tem certeza; na dúvida, corte.
-3. **Voz.** Antes, veja com `account_get_usage` da ElevenLabs quanto sobra (character_limit menos character_count). Se sobrar menos de 1.500, não gere voz: pare e diga no resumo que os créditos acabaram.
-   Gere com `creative_generate_speech` do conector da ElevenLabs, voz `TX3LPaxmHKxFdv7VOQHJ`, modelo `eleven_multilingual_v2`, `generations_count` 1, texto exato do `roteiro.txt`. **Uma chamada só**: nunca repita para tentar de novo (cada chamada gasta créditos). Baixe pelo `fallback_download_url` para `voz.mp3` e rode `python3 ferramentas/alinhar.py videos/<pasta>` para criar `align.json`. Confira a duração com ffprobe (longo: mínimo 62 s; curto: 28 a 45 s). Se ficar fora, siga mesmo assim e diga no resumo.
+3. **Voz.** Antes, confira se cabe na cota:
+   - `saldo` = character_limit menos character_count (`account_get_usage`); `renova` = next_character_count_reset_unix.
+   - `custo` = credits de `creative_generate_speech` com `estimate_only` true (mesmo texto, voz e modelo; não gasta nada).
+   - `dias` = dias inteiros depois de hoje até a data de `renova` (sem contar hoje nem o dia da renovação).
+   - `reserva` = 3.000 + 1.030 × `dias` + o custo das rodadas que ainda faltam hoje (longo 490, curto 180).
+   - Curto: só gere se `saldo` − `custo` ≥ `reserva`. Longo: só gere se `saldo` − `custo` ≥ 3.000. Se não couber, não gere: pare e diga no resumo o saldo e por que parou. Se o `custo` vier perto de 1 crédito por caractere (o desconto acabou), diga isso no resumo.
+   Gere com `creative_generate_speech` do conector da ElevenLabs, voz `TX3LPaxmHKxFdv7VOQHJ`, modelo `eleven_multilingual_v2`, `generations_count` 1, texto exato do `roteiro.txt`. **Uma chamada só**: nunca repita para tentar de novo (cada chamada gasta créditos). Baixe pelo `fallback_download_url` para `voz.mp3` e rode `python3 ferramentas/alinhar.py videos/<pasta>` para criar `align.json`. Confira a duração com ffprobe (longo: mínimo 62 s; curto: 20 a 30 s). Se ficar fora, siga mesmo assim e diga no resumo.
 4. Crie `videos/<pasta>/cenas.json` (número de cenas pela tabela, uma nova a cada 4 a 6 segundos; a 1ª com o gancho no `titulo` e o nome da série no `sub`). Cada `inicio` é um trecho **exato** do roteiro onde a cena começa; a primeira começa no início do texto. Campos: `emoji` (um só), `titulo` (CAIXA ALTA, curto), `sub` (opcional), `size` (opcional). Veja o exemplo em `videos/2026-12-23-papai-noel/`.
 5. `python3 ferramentas/render.py videos/<pasta>` → `video.mp4`. Tire 3–4 quadros com ffmpeg e olhe se títulos, legenda e emojis estão certos.
 6. Não envie `voz.mp3`, `align.json` nem `previa_*.png` (o `.gitignore` já ignora). `git add`, commit e `git push` na `main`.

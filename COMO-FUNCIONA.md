@@ -19,7 +19,7 @@ TikTok @variaveis_do_mundo · Instagram @variaveis_do_mundo · YouTube "Variáve
 ## Tarefas programadas
 | Tarefa | Quando | O que faz |
 |---|---|---|
-| Variáveis do Mundo: 3 vídeos por dia | Todo dia, 9h, 15h e 18h | Cada rodada faz um vídeo (12h curto, 18h longo, 21h curto) e agenda no Buffer; o das 18h vai ao Instagram pelo Metricool a partir de 1º/1 (até 20 por mês). |
+| Variáveis do Mundo: 3 vídeos por dia | Todo dia, 9h, 12h, 15h e 18h | Cada rodada faz um vídeo (12h, 15h e 21h curtos de 25 s, 18h longo de mais de 1 min) e agenda no Buffer; o das 18h vai ao Instagram pelo Metricool a partir de 1º/1 (até 20 por mês). |
 | Variáveis do Mundo: aviso do dia | Todo dia, 21h30 | Manda os links dos vídeos do dia no celular. |
 
 A tarefa precisa dos conectores ElevenLabs, Buffer e Metricool.
@@ -31,7 +31,7 @@ Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. V�
 ## Limites e cuidados
 - Buffer grátis: 3 canais e até 10 posts agendados ao mesmo tempo. Cada rodada agenda só o próprio horário, então a fila fica pequena.
 - Metricool grátis: 20 posts por mês, cada rede conta 1. Só o Instagram, com o vídeo das 18h (até 20 por mês). O Facebook não recebe vídeos novos.
-- ElevenLabs: 40 mil créditos por mês. Um dia (1 longo + 2 curtos) gasta cerca de 1.000 com o desconto atual do conector; sem o desconto, cerca de 2.000, e aí não cabe. A tarefa confere o saldo antes de cada voz.
+- ElevenLabs: 40 mil créditos por mês, renovam no dia 20. Um dia (1 longo + 3 curtos) gasta cerca de 1.030 com o desconto atual do conector (0,5 crédito por caractere, igual em todos os modelos). A tarefa confere antes de cada voz se o gasto cabe até a renovação, deixando 3.000 de folga.
 - Se a automação antiga do PC (Editor 24h) for ligada de novo, desligue-a no painel para não sair vídeo duplicado.
 - Monetização: veja as regras em `AUTOMACAO.md`. Requisitos aproximados: YouTube 1.000 inscritos + 10 milhões de views em Shorts (90 dias); TikTok 10 mil seguidores + 100 mil views (30 dias).
 
@@ -41,4 +41,4 @@ Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. V�
 - 21/12: carrosséis do céu e da Lua; vídeo do solstício às 18h
 - 23/12: vídeo do Papai Noel às 18h (primeiro feito 100% na nuvem)
 - 25/12 e 27/12: vídeos das 18h pelo Metricool nas 4 redes
-- 21/12 em diante: 3 vídeos por dia pelo Buffer (21/12 só o das 21h, porque o das 18h é o solstício no Metricool)
+- 21/12 em diante: até 4 vídeos por dia pelo Buffer (21/12 só o das 21h, porque o das 18h é o solstício no Metricool)

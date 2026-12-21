@@ -5,3 +5,5 @@
 2026-12-21 | Por que a Lua muda de forma? (carrossel)
 2026-12-20 | 3 animais que mudam de cor (carrossel)
 2026-12-23 | Por que o Papai Noel é vermelho? | linha-do-tempo | globo/azul/caixa/subir/calma
+2026-12-25 | Dois flocos de neve podem ser iguais? | mito | cartao/noite/destaque/zoom/misterio
+2026-12-27 | Quem vê o Ano Novo primeiro? (fusos horários) | comparacao | mapa/oceano/contorno/deslizar/alegre

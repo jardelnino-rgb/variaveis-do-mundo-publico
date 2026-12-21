@@ -11,10 +11,10 @@ A tarefa programada roda 4 vezes por dia (9h, 12h, 15h e 18h, fuso America/Sao_P
 ## Horários
 | Rodada | Vídeo | Tipo | Roteiro | Cenas |
 |---|---|---|---|---|
-| 9h | 12:00 | curto | 330 a 380 caracteres (23 a 27 s) | 5 a 7 |
-| 12h | 15:00 | curto | 330 a 380 caracteres (23 a 27 s) | 5 a 7 |
-| 15h | 18:00 | longo | 950 a 1.000 caracteres (66 a 70 s, **mais de 1 minuto**) | 12 a 16 |
-| 18h | 21:00 | curto | 330 a 380 caracteres (23 a 27 s) | 5 a 7 |
+| 9h | 12:00 | curto | 330 a 380 caracteres (23 a 27 s) | 6 a 8 |
+| 12h | 15:00 | curto | 330 a 380 caracteres (23 a 27 s) | 6 a 8 |
+| 15h | 18:00 | longo | 950 a 1.000 caracteres (66 a 70 s, **mais de 1 minuto**) | 15 a 20 |
+| 18h | 21:00 | curto | 330 a 380 caracteres (23 a 27 s) | 6 a 8 |
 
 ## Créditos da voz (têm que durar até a renovação)
 - A ElevenLabs renova os créditos em **2027-01-20** (depois, a cada mês na mesma data). A voz custa hoje 0,5 crédito por caractere em qualquer modelo pelo conector, então usamos sempre o `eleven_multilingual_v2`, o de melhor qualidade em português.
@@ -26,6 +26,8 @@ O vídeo longo é o que conta para monetizar no TikTok (precisa passar de 1 minu
 ## Variar sempre (para não parecer conteúdo repetitivo)
 Cada vídeo tem que ser diferente do anterior **no formato do roteiro e no visual**. Veja em `temas-feitos.txt` o formato e o estilo dos 3 últimos vídeos (de qualquer horário) e **não repita** nenhum dos 2 últimos.
 
+Varie também o tipo de gráfico (`barras` ou `linha`, veja "Gráfico explicativo") em relação ao vídeo anterior.
+
 Formatos de roteiro (escolha um):
 - `pergunta`: pergunta curiosa → explicação em passos → fato surpresa no fim.
 - `mito`: "Todo mundo acha que... mas é mentira" → o que é verdade e por quê.
@@ -36,8 +38,13 @@ Formatos de roteiro (escolha um):
 Varie também o gancho (pergunta, número chocante, "você está fazendo isso errado", desafio) e a chamada final.
 
 ## Para ganhar seguidores (vale para todo vídeo)
-- **Gancho nos 2 primeiros segundos**: a 1ª frase já entrega o fato surpresa ou a pergunta, em até 10 palavras, sem aquecimento ("Você já ouviu...", "Hoje vamos falar de..."). Ex.: "O Papai Noel já era vermelho antes da Coca-Cola." O título da 1ª cena mostra a mesma ideia, escrita.
-- **Ritmo**: uma cena nova a cada 4 a 6 segundos. Nada de tela parada por muito tempo; cada frase traz um fato ou explica um porquê, sem enrolação.
+- **Gancho no 1º segundo**: a 1ª palavra do roteiro já é o fato surpresa ou a pergunta, em até 10 palavras. Proibido abrir com aquecimento ("Você já ouviu...", "Sabia que...", "Hoje vamos falar de...", "Olá"). Ex.: "O Papai Noel já era vermelho antes da Coca-Cola." O título da 1ª cena escreve a mesma ideia (aparece no segundo 0, junto com a voz). Motivo: no TikTok o público médio do canal sai por volta dos 13 s; quem não é fisgado no 1º segundo vai embora.
+- **Ritmo**: uma cena nova a cada 3 a 5 segundos. Nada de tela parada; cada frase traz um fato ou explica um porquê, sem enrolação.
+- **Gráfico explicativo**: todo vídeo tem pelo menos 1 cena com `grafico` (o longo das 18h, pelo menos 2), com números ou marcos que estão no próprio roteiro. Motivo: o TikTok não paga vídeo que é só texto na tela e o YouTube corta "conteúdo de modelo pronto, com pouca variação"; o gráfico mostra uma explicação feita para aquele tema.
+  - `{"tipo": "barras", "itens": [["Rótulo", 120], ["Outro", 40]]}`: 2 a 4 itens, valores ≥ 0 (comparar tamanhos, temperaturas, distâncias, idades...). Valor negativo: use o módulo e ponha o sinal no rótulo (ex.: `["-15 °C: estrelas", 15]`).
+  - `{"tipo": "linha", "itens": ["1820", "1931", "Hoje"]}`: 2 a 5 marcos em ordem (datas, etapas, lugares de leste a oeste). Rótulos curtos (até ~15 letras).
+  - A cena com gráfico não mostra emoji (o gráfico fica no lugar dele); título e `sub` continuam. Só números confirmados nas fontes.
+- **Título que a pessoa buscaria**: o título do TikTok e do YouTube é a pergunta como alguém digitaria na busca (ex.: "Por que o flamingo é rosa?"), não uma frase de efeito. No YouTube, até 60 caracteres contando emoji e #curiosidades. A 1ª linha da legenda repete as palavras principais da busca.
 - **Motivo para seguir**: o fim anuncia o próximo vídeo (o do próximo horário) ("No próximo vídeo: por que..."), com o tema gravado em `proximo-tema.txt`. O anúncio tem que ser verdade: o vídeo seguinte é sobre esse tema.
 - **Séries com nome**: cada formato tem um nome fixo, mostrado no `sub` da 1ª cena para quem assiste reconhecer e voltar:
   `pergunta` → "POR QUÊ?" · `mito` → "MITO OU VERDADE?" · `top3` → "3 COISAS QUE VOCÊ NÃO SABIA" · `linha-do-tempo` → "DE ONDE VEIO?" · `e-se` → "E SE...?" · `comparacao` → "EXTREMOS DO MUNDO".
@@ -48,6 +55,7 @@ Visual: no `cenas.json` use o formato com configurações e escolha valores dife
  "legenda": "caixa|contorno|destaque", "transicao": "subir|deslizar|zoom",
  "trilha": "calma|misterio|alegre", "cenas": [ ... ]}
 ```
+Cada cena pode ter `"grafico"` (veja "Gráfico explicativo" acima).
 Dica: `contagem` combina com `top3`; `mapa` com lugares e países; `cartao` com `linha-do-tempo`; `trilha: misterio` com `mito` e `e-se`.
 Para conferir o visual antes de renderizar tudo: `python3 ferramentas/render.py videos/<pasta> --previa 3,30,60` (gera PNGs; apague depois).
 
@@ -56,7 +64,7 @@ Siga as Diretrizes da Comunidade e as regras de monetização de **YouTube (Prog
 
 **Conteúdo original (o mais importante para monetizar)**
 - Roteiro escrito do zero, com suas palavras e uma explicação própria. Nunca copie texto de site, vídeo ou post; nunca leia notícia em voz alta.
-- Nunca use vídeo, imagem, música ou áudio de outra pessoa, nem trechos de filme, série, jogo ou TV. Só o que o `render.py` gera (emojis, formas, texto, trilha sintetizada) e a voz da ElevenLabs.
+- Nunca use vídeo, imagem, música ou áudio de outra pessoa, nem trechos de filme, série, jogo ou TV. Só o que o `render.py` gera (emojis, formas, texto, gráficos, trilha sintetizada) e a voz da ElevenLabs.
 - Nada de logos ou personagens de marcas/filmes no visual. Citar o nome em contexto informativo pode; usar como imagem, não.
 - Cada vídeo precisa trazer valor educativo real: explicar o porquê, não só listar fatos. Variar formato e visual (seção acima) evita a regra de "conteúdo repetitivo/produzido em massa".
 
@@ -101,15 +109,16 @@ Antes do passo de agendar, responda para si: o roteiro é original? Os fatos est
    - `dias` = dias inteiros depois de hoje até a data de `renova` (sem contar hoje nem o dia da renovação).
    - `reserva` = 3.000 + 1.030 × `dias` + o custo das rodadas que ainda faltam hoje (longo 490, curto 180).
    - Curto: só gere se `saldo` − `custo` ≥ `reserva`. Longo: só gere se `saldo` − `custo` ≥ 3.000. Se não couber, não gere: pare e diga no resumo o saldo e por que parou. Se o `custo` vier perto de 1 crédito por caractere (o desconto acabou), diga isso no resumo.
-   Gere com `creative_generate_speech` do conector da ElevenLabs, voz `TX3LPaxmHKxFdv7VOQHJ`, modelo `eleven_multilingual_v2`, `generations_count` 1, texto exato do `roteiro.txt`. **Uma chamada só**: nunca repita para tentar de novo (cada chamada gasta créditos). Baixe pelo `fallback_download_url` para `voz.mp3` e rode `python3 ferramentas/alinhar.py videos/<pasta>` para criar `align.json`. Confira a duração com ffprobe (longo: mínimo 62 s; curto: 20 a 30 s). Se ficar fora, siga mesmo assim e diga no resumo.
-4. Crie `videos/<pasta>/cenas.json` (número de cenas pela tabela, uma nova a cada 4 a 6 segundos; a 1ª com o gancho no `titulo` e o nome da série no `sub`). Cada `inicio` é um trecho **exato** do roteiro onde a cena começa; a primeira começa no início do texto. Campos: `emoji` (um só), `titulo` (CAIXA ALTA, curto), `sub` (opcional), `size` (opcional). Veja o exemplo em `videos/2026-12-23-papai-noel/`.
-5. `python3 ferramentas/render.py videos/<pasta>` → `video.mp4`. Tire 3–4 quadros com ffmpeg e olhe se títulos, legenda e emojis estão certos.
+   Gere com `creative_generate_speech` do conector da ElevenLabs, voz `TX3LPaxmHKxFdv7VOQHJ`, modelo `eleven_multilingual_v2`, `generations_count` 1, texto exato do `roteiro.txt`. **Uma chamada só**: nunca repita para tentar de novo (cada chamada gasta créditos). Baixe pelo `fallback_download_url` para `voz.mp3` e rode `python3 ferramentas/alinhar.py videos/<pasta>` para criar `align.json`. Confira a duração com ffprobe (longo: mínimo 62 s; curto: 20 a 30 s). Se ficar fora, siga mesmo assim e diga no resumo. Não gere outra voz para corrigir (gasta créditos): no longo, o passo 5 garante o minuto.
+4. Crie `videos/<pasta>/cenas.json` (número de cenas pela tabela, uma nova a cada 3 a 5 segundos; a 1ª com o gancho no `titulo` e o nome da série no `sub`; pelo menos 1 cena com `grafico`, 2 no longo). Cada `inicio` é um trecho **exato** do roteiro onde a cena começa; a primeira começa no início do texto. Campos: `emoji` (um só), `titulo` (CAIXA ALTA, curto), `sub` (opcional), `size` (opcional), `grafico` (opcional, no lugar do emoji). Veja o exemplo em `videos/2026-12-23-papai-noel/`.
+5. `python3 ferramentas/render.py videos/<pasta>` → `video.mp4`. No longo das 18h use `python3 ferramentas/render.py videos/<pasta> --min 61.5` (se a voz for curta, a última cena fica mais tempo e o vídeo passa de 1 minuto, que é o que o TikTok exige para pagar). Confira com ffprobe que o `video.mp4` do longo tem mais de 61 s. Tire 3–4 quadros com ffmpeg (inclua um de cena com gráfico) e olhe se títulos, legenda, emojis e gráficos estão certos.
 6. Não envie `voz.mp3`, `align.json` nem `previa_*.png` (o `.gitignore` já ignora). `git add`, commit e `git push` na `main`.
 7. Link do vídeo: `https://raw.githubusercontent.com/jardelnino-rgb/variaveis-do-mundo-publico/<sha do commit>/videos/<pasta>/video.mp4`. Confira com curl que dá 200.
 8. **Agende no Buffer** para o horário desta rodada (de hoje, com `-03:00`). `upload_asset` com o link do vídeo, espere ficar pronto (`list_assets`), depois `create_post` com `mode` customScheduled e `schedulingType` automatic em cada canal:
    - TikTok: `metadata.tiktok {"title":"<pergunta> <emoji>","isAiGenerated":true}`.
    - YouTube: `metadata.youtube {"type":"short","title":"<pergunta> <emoji> #curiosidades","categoryId":"27","privacy":"public","madeForKids":false,"isAiGenerated":true}`.
    - Se o Buffer já tiver 9 ou mais posts agendados, não agende: diga no resumo. Leia cada post de volta com `get_post`.
+   - **Nunca marque TikTok no Metricool**: a conta de TikTok conectada lá não é a @variaveis_do_mundo. O TikTok vai só pelo Buffer.
    - **Instagram pelo Metricool**: só no vídeo das 18:00 e só a partir de 2027-01-01. Antes, conte com `getScheduledPosts` (do dia 1 ao último dia do mês) as publicações do mês, uma por rede em cada post; se já forem 20 ou mais, não agende e diga no resumo. `createScheduledPost` só com instagram, `instagramData {"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}`, 18:00, com a pergunta final da legenda também em `firstCommentText` (primeiro comentário).
    Legenda: 1ª linha com o gancho, resumo curto com outras palavras (não copie o roteiro), um convite simples para seguir que pode citar o próximo tema (varie a frase), 3 a 5 hashtags (#curiosidades #vocesabia + 1 a 3 do tema) e, **no fim, uma pergunta para o público comentar**, ligada ao tema e diferente a cada vídeo (ex.: "Qual curiosidade você quer ver amanhã?", "Você já tinha reparado nisso?"). Vale em todos os posts (TikTok, YouTube e Instagram). A pergunta tem que ser genuína, nunca isca ("comenta SIM", "marque um amigo").
    Comentários automáticos e enquetes no TikTok e no YouTube não são possíveis pelo Buffer: não tente.

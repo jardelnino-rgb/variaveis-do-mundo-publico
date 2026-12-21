@@ -12,7 +12,11 @@ cenas.json pode ser:
      "legenda": "caixa|contorno|destaque", "transicao": "subir|deslizar|zoom",
      "trilha": "calma|misterio|alegre", "cenas": [...]}
   Campo omitido = escolhido a partir do nome da pasta (cada vídeo sai diferente).
-Cena: {"inicio": "trecho exato do roteiro", "emoji": "🎅", "titulo": "TEXTO", "sub": "opcional", "size": 84}
+Cena: {"inicio": "trecho exato do roteiro", "emoji": "🎅", "titulo": "TEXTO", "sub": "opcional", "size": 84,
+       "grafico": opcional, no lugar do emoji}
+  grafico barras: {"tipo": "barras", "itens": [["Rótulo", 120], ["Outro", 40]]}   (2 a 4 itens, valores >= 0)
+  grafico linha:  {"tipo": "linha", "itens": ["1820", "1931", "Hoje"]}            (2 a 5 marcos, da esquerda p/ direita)
+  --min 61.5  garante duração mínima do vídeo (a última cena fica mais tempo)
 """
 import hashlib, json, math, os, random, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
@@ -21,6 +25,7 @@ D = sys.argv[1].rstrip("/")
 PREVIA = None
 if "--previa" in sys.argv:
     PREVIA = [float(x) for x in sys.argv[sys.argv.index("--previa") + 1].split(",")]
+MINDUR = float(sys.argv[sys.argv.index("--min") + 1]) if "--min" in sys.argv else 0.0
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
 AMARELO, BRANCO, PRETO = (255, 204, 0), (245, 245, 250), (0, 0, 0)
@@ -63,7 +68,7 @@ chars, st, en = al["characters"], al["character_start_times_seconds"], al["chara
 texto = "".join(chars)
 dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                      "-of", "csv=p=0", os.path.join(D, "voz.mp3")]).decode())
-total = dur + 1.2
+total = max(dur + 1.2, MINDUR)
 
 words, cur, cs = [], "", None
 for i, c in enumerate(chars):
@@ -98,6 +103,16 @@ def emoji_img(e):
     ImageDraw.Draw(im).text((0, 0), e, font=f_emo, embedded_color=True)
     bb = im.getbbox()
     return im.crop(bb) if bb else im
+for c in cenas:
+    g = c.get("grafico")
+    if g is not None:
+        its = g.get("itens") or []
+        if g.get("tipo") == "barras":
+            if not 2 <= len(its) <= 4 or any(len(x) != 2 or float(x[1]) < 0 for x in its):
+                raise SystemExit("grafico barras precisa de 2 a 4 itens [rótulo, valor >= 0]: " + c["inicio"])
+        elif g.get("tipo") == "linha":
+            if not 2 <= len(its) <= 5: raise SystemExit("grafico linha precisa de 2 a 5 marcos: " + c["inicio"])
+        else: raise SystemExit("tipo de grafico desconhecido (use barras ou linha): " + c["inicio"])
 for c in cenas:
     c["emo"] = emoji_img(c["emoji"]) if c.get("emoji") else None
 
@@ -161,6 +176,43 @@ def fundo_contagem(im, t, ci):
         _num[ci] = m
     im.paste(Image.new("RGB", (W, 800), (255, 255, 255)), (int(20 * math.sin(t * .5)), 380), _num[ci])
 
+# ---------- gráficos explicativos ----------
+def desenha_grafico(d, g, p, t, dx, y0, y1):
+    its = g["itens"]
+    if g["tipo"] == "barras":
+        n = len(its); vmax = max(float(v) for _, v in its) or 1.0
+        fr, fv = F(F600, 40), F(F800, 44)
+        alto = (y1 - y0) / n
+        for i, (rot, v) in enumerate(its):
+            yy = y0 + i * alto
+            pi = ease((p * 1.6) - i * 0.18)
+            larg = int(760 * (float(v) / vmax) * pi)
+            d.text((160 + dx, yy), str(rot), font=fr, fill=BRANCO + (int(240 * p),))
+            yb = yy + 54
+            d.rounded_rectangle([160 + dx, yb, 920 + dx, yb + 56], 18, fill=(255, 255, 255, int(28 * p)))
+            if larg > 4:
+                d.rounded_rectangle([160 + dx, yb, 160 + dx + larg, yb + 56], 18, fill=AMARELO + (int(245 * p),))
+            vt = f"{float(v):g}"
+            d.text((160 + dx + max(larg, 0) + 16 if larg < 600 else 160 + dx + larg - d.textlength(vt, font=fv) - 16, yb + 4),
+                   vt, font=fv, fill=(AMARELO if larg < 600 else C1) + (int(255 * pi),))
+    else:
+        n = len(its); xa, xb, ym = 230 + dx, 850 + dx, (y0 + y1) // 2
+        prog = ease(p * 1.3)
+        d.line([(xa, ym), (xa + (xb - xa) * prog, ym)], fill=AMARELO + (230,), width=10)
+        fr = F(F800, 40 if n <= 3 else 34)
+        for i, rot in enumerate(its):
+            k = i / (n - 1)
+            if prog + 0.001 < k: continue
+            x = xa + (xb - xa) * k
+            r = 26 + 4 * math.sin(t * 3 + i)
+            d.ellipse([x - r, ym - r, x + r, ym + r], fill=AMARELO, outline=PRETO + (160,), width=4)
+            lines = wrap(str(rot), fr, 260, d)
+            yy = ym - 70 - len(lines) * 46 if i % 2 == 0 else ym + 50
+            for ln in lines:
+                tw = d.textlength(ln, font=fr)
+                d.text((x - tw / 2, yy), ln, font=fr, fill=BRANCO, stroke_width=4, stroke_fill=PRETO + (150,))
+                yy += 46
+
 # ---------- quadro ----------
 def frame(t):
     im = base.copy()
@@ -192,12 +244,16 @@ def frame(t):
     else:
         ecx, ecy, escala, alinh, ytit = W // 2 + dx, 700, 2.6, "centro", 1120
 
-    if ESTILO == "cartao":
+    gr = c.get("grafico")
+    if ESTILO == "cartao" and not gr:
         d.rounded_rectangle([120 + dx, 380, 480 + dx, 820], 40, fill=(255, 255, 255, int(22 * p)), outline=AMARELO + (int(200 * p),), width=5)
-    if ESTILO == "mapa":
+    if gr:
+        d.rounded_rectangle([90 + dx, 330 - dy, W - 90 + dx, (ytit - 50) - dy], 36, fill=(0, 0, 0, int(70 * p)), outline=AMARELO + (int(120 * p),), width=3)
+        desenha_grafico(d, gr, p, t, dx, 390 - dy, (ytit - 110) - dy)
+    elif ESTILO == "mapa":
         r = int(250 * zs)
         d.ellipse([ecx - r, ecy - r, ecx + r, ecy + r], fill=AMARELO + (int(235 * p),))
-    if c["emo"] is not None:
+    if c["emo"] is not None and not gr:
         if ESTILO != "mapa":
             gl = glow(ecx, ecy, 230, int(55 * p))
             im.paste(Image.new("RGB", (W, H), AMARELO), (0, 0), gl)

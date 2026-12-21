@@ -30,7 +30,11 @@ Para conferir o visual antes de renderizar tudo: `python3 ferramentas/render.py 
 
 ## Passos
 0. Se `temas-feitos.txt` já tiver uma linha de **vídeo** (sem "(carrossel)") com a data de hoje, pare: o vídeo de hoje já existe.
-1. Leia `temas-feitos.txt` e escolha um tema **novo**. Prefira algo ligado à data (feriado, estação, evento astronômico) quando houver; senão, uma curiosidade forte e verificável.
+1. **Siga o que está em alta.** Use a pesquisa na web (WebSearch) para ver o que o Brasil está procurando e comentando nesta semana: assuntos em alta no Google Trends Brasil, notícias de ciência, espaço, natureza, tecnologia e história, datas e eventos do momento (feriados, fenômenos no céu, estações, esportes, lançamentos, filmes e séries populares), e trends de curiosidades no TikTok e YouTube Shorts.
+   - Transforme o assunto em alta numa **curiosidade que explica o mundo** (ex.: virou notícia um terremoto → "Por que a terra treme?"; filme de dinossauro em alta → "Como sabemos a cor dos dinossauros?").
+   - Fora do estilo do canal, descarte: política, religião, crimes, tragédias com vítimas, fofoca de famosos, saúde com conselho médico, apostas.
+   - Confira em `temas-feitos.txt` que o tema não foi feito. Se nada em alta servir, use uma curiosidade forte e atemporal.
+   - Confirme os fatos em pelo menos 2 fontes confiáveis. Anote no resumo final o que estava em alta e por que escolheu o tema.
 2. Crie `videos/AAAA-MM-DD-tema-curto/roteiro.txt` (data = dia da publicação):
    - 1.050 a 1.250 caracteres (narração de 1min10 a 1min25; **tem que passar de 1 minuto**).
    - 1ª frase: gancho com pergunta. Última: pergunta para comentar + "Segue o Variáveis do Mundo para mais curiosidades!".

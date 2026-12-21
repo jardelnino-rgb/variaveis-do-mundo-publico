@@ -1,0 +1,1 @@
+# variaveis-do-mundo-publico

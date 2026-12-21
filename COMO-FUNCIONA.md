@@ -10,7 +10,7 @@ Nada aqui depende do PC. O PC pode ficar desligado.
 | Temas já feitos (para não repetir) | `temas-feitos.txt` |
 | Tema anunciado para o próximo vídeo | `proximo-tema.txt` |
 | Foto de perfil | `identidade/foto-perfil-variaveis-do-mundo.png` |
-| Agendamento e publicação | Buffer (TikTok, YouTube e Instagram) e Metricool (Facebook), fuso America/Sao_Paulo |
+| Agendamento e publicação | Buffer (TikTok e YouTube) e Metricool (Instagram), fuso America/Sao_Paulo |
 | Voz (Liam, ElevenLabs) | Conector da ElevenLabs na tarefa programada (não fica no GitHub) |
 
 ## Redes
@@ -19,7 +19,7 @@ TikTok @variaveis_do_mundo · Instagram @variaveis_do_mundo · YouTube "Variáve
 ## Tarefas programadas
 | Tarefa | Quando | O que faz |
 |---|---|---|
-| Variáveis do Mundo: 3 vídeos por dia | Todo dia, 9h, 15h e 18h | Cada rodada faz um vídeo (12h curto, 18h longo, 21h curto) e agenda no Buffer; o das 18h vai ao Facebook pelo Metricool em dia par. |
+| Variáveis do Mundo: 3 vídeos por dia | Todo dia, 9h, 15h e 18h | Cada rodada faz um vídeo (12h curto, 18h longo, 21h curto) e agenda no Buffer; o das 18h vai ao Instagram pelo Metricool a partir de 1º/1 (até 20 por mês). |
 | Variáveis do Mundo: aviso do dia | Todo dia, 21h30 | Manda os links dos vídeos do dia no celular. |
 
 A tarefa precisa dos conectores ElevenLabs, Buffer e Metricool.
@@ -30,7 +30,7 @@ Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. V�
 
 ## Limites e cuidados
 - Buffer grátis: 3 canais e até 10 posts agendados ao mesmo tempo. Cada rodada agenda só o próprio horário, então a fila fica pequena.
-- Metricool grátis: 20 posts por mês, cada rede conta 1. Só o Facebook, em dia par (cerca de 15).
+- Metricool grátis: 20 posts por mês, cada rede conta 1. Só o Instagram, com o vídeo das 18h (até 20 por mês). O Facebook não recebe vídeos novos.
 - ElevenLabs: 40 mil créditos por mês. Um dia (1 longo + 2 curtos) gasta cerca de 1.000 com o desconto atual do conector; sem o desconto, cerca de 2.000, e aí não cabe. A tarefa confere o saldo antes de cada voz.
 - Se a automação antiga do PC (Editor 24h) for ligada de novo, desligue-a no painel para não sair vídeo duplicado.
 - Monetização: veja as regras em `AUTOMACAO.md`. Requisitos aproximados: YouTube 1.000 inscritos + 10 milhões de views em Shorts (90 dias); TikTok 10 mil seguidores + 100 mil views (30 dias).

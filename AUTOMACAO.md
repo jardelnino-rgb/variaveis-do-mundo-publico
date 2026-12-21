@@ -5,8 +5,8 @@ A tarefa programada roda 3 vezes por dia (9h, 15h e 18h, fuso America/Sao_Paulo)
 ## Canal
 - **Variáveis do Mundo**: curiosidades que explicam o mundo (ciência, história, natureza, corpo humano, espaço, animais, comida, datas do momento).
 - Português do Brasil, tom leve e animado. Público geral; nada de política, religião, tragédia, saúde com conselho médico ou tema polêmico.
-- Buffer (organização `6b29209370e6287f0d70881a`, fuso `America/Sao_Paulo`): TikTok `6b29230801be4a856c9b46c2`, YouTube `6b2927ce01be4a856c9bac95` e Instagram quando aparecer em `list_channels`. Plano grátis: no máximo 10 posts agendados ao mesmo tempo.
-- Metricool: brand `9100748`, fuso `America/Sao_Paulo`. Plano grátis: 20 publicações por mês, cada rede conta 1. Por isso o Metricool só leva o vídeo das 18h ao **Facebook, em dia par** (uns 15 por mês).
+- Buffer (organização `6b29209370e6287f0d70881a`, fuso `America/Sao_Paulo`): TikTok `6b29230801be4a856c9b46c2` e YouTube `6b2927ce01be4a856c9bac95`, os 3 vídeos do dia. Plano grátis: no máximo 10 posts agendados ao mesmo tempo.
+- Metricool: brand `9100748`, fuso `America/Sao_Paulo`. Plano grátis: 20 publicações por mês, cada rede conta 1. Por isso o Metricool só leva o vídeo das 18h ao **Instagram**, a partir de 1º/1/2027, até 20 por mês. O Facebook não recebe vídeos novos.
 
 ## Horários
 | Rodada | Vídeo | Tipo | Roteiro | Cenas |
@@ -98,9 +98,8 @@ Antes do passo de agendar, responda para si: o roteiro é original? Os fatos est
 8. **Agende no Buffer** para o horário desta rodada (de hoje, com `-03:00`). `upload_asset` com o link do vídeo, espere ficar pronto (`list_assets`), depois `create_post` com `mode` customScheduled e `schedulingType` automatic em cada canal:
    - TikTok: `metadata.tiktok {"title":"<pergunta> <emoji>","isAiGenerated":true}`.
    - YouTube: `metadata.youtube {"type":"short","title":"<pergunta> <emoji> #curiosidades","categoryId":"27","privacy":"public","madeForKids":false,"isAiGenerated":true}`.
-   - Instagram (só se o canal existir): `metadata.instagram {"type":"reel","shouldShareToFeed":true,"isAiGenerated":true}`.
    - Se o Buffer já tiver 9 ou mais posts agendados, não agende: diga no resumo. Leia cada post de volta com `get_post`.
-   - **Facebook pelo Metricool**: só no vídeo das 18:00 e só em dia par. `createScheduledPost` só com facebook, `facebookData {"type":"REEL"}`, 18:00.
+   - **Instagram pelo Metricool**: só no vídeo das 18:00 e só a partir de 2027-01-01. Antes, conte com `getScheduledPosts` (do dia 1 ao último dia do mês) as publicações do mês, uma por rede em cada post; se já forem 20 ou mais, não agende e diga no resumo. `createScheduledPost` só com instagram, `instagramData {"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}`, 18:00.
    Legenda: 1ª linha com o gancho, resumo curto com outras palavras (não copie o roteiro), uma pergunta genuína sobre o tema, um convite simples para seguir que pode citar o próximo tema (varie a frase) e 3 a 5 hashtags (#curiosidades #vocesabia + 1 a 3 do tema).
 9. Acrescente uma linha em `temas-feitos.txt` (`AAAA-MM-DD HHh | tema | formato | estilo/fundo/legenda/transicao/trilha`) e troque todo o conteúdo de `proximo-tema.txt` por uma linha `AAAA-MM-DD HHh | tema` com a data e o horário do próximo vídeo e o tema anunciado no fim do roteiro. Commit e push.
 

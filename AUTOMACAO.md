@@ -8,6 +8,7 @@ A tarefa programada segue estes passos. Tudo roda na nuvem; o PC pode estar desl
 - Metricool: brand `9100748`, fuso `America/Sao_Paulo`, redes facebook, instagram, tiktok, youtube.
 
 ## Passos
+0. Se `temas-feitos.txt` já tiver uma linha de **vídeo** (sem "(carrossel)") com a data de hoje, pare: o vídeo de hoje já existe.
 1. Leia `temas-feitos.txt` e escolha um tema **novo**. Prefira algo ligado à data (feriado, estação, evento astronômico) quando houver; senão, uma curiosidade forte e verificável.
 2. Crie `videos/AAAA-MM-DD-tema-curto/roteiro.txt` (data = dia da publicação):
    - 1.050 a 1.250 caracteres (narração de 1min10 a 1min25; **tem que passar de 1 minuto**).

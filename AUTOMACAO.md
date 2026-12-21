@@ -1,0 +1,29 @@
+# Automação na nuvem: um vídeo a cada 2 dias
+
+A tarefa programada segue estes passos. Tudo roda na nuvem; o PC pode estar desligado.
+
+## Canal
+- **Variáveis do Mundo**: curiosidades que explicam o mundo (ciência, história, natureza, corpo humano, espaço, animais, comida, datas do momento).
+- Português do Brasil, tom leve e animado. Público geral; nada de política, religião, tragédia, saúde com conselho médico ou tema polêmico.
+- Metricool: brand `9100748`, fuso `America/Sao_Paulo`, redes facebook, instagram, tiktok, youtube.
+
+## Passos
+1. Leia `temas-feitos.txt` e escolha um tema **novo**. Prefira algo ligado à data (feriado, estação, evento astronômico) quando houver; senão, uma curiosidade forte e verificável.
+2. Crie `videos/AAAA-MM-DD-tema-curto/roteiro.txt` (data = dia da publicação):
+   - 1.050 a 1.250 caracteres (narração de 1min10 a 1min25; **tem que passar de 1 minuto**).
+   - 1ª frase: gancho com pergunta. Última: pergunta para comentar + "Segue o Variáveis do Mundo para mais curiosidades!".
+   - Números por extenso quando soarem melhor falados. Só fatos que você tem certeza; na dúvida, corte.
+3. `python3 ferramentas/voz.py videos/<pasta>` → `voz.mp3` e `align.json`. Confira a duração com ffprobe (mínimo 62 s); se ficar curto, aumente o roteiro e gere de novo.
+4. Crie `videos/<pasta>/cenas.json` (8 a 12 cenas). Cada `inicio` é um trecho **exato** do roteiro onde a cena começa; a primeira começa no início do texto. Campos: `emoji` (um só), `titulo` (CAIXA ALTA, curto), `sub` (opcional), `size` (opcional). Veja o exemplo em `videos/2026-12-23-papai-noel/`.
+5. `python3 ferramentas/render.py videos/<pasta>` → `video.mp4`. Tire 3–4 quadros com ffmpeg e olhe se títulos, legenda e emojis estão certos.
+6. Não envie `voz.mp3` nem `align.json` (o `.gitignore` já ignora). `git add`, commit e `git push` na `main`.
+7. Link do vídeo: `https://raw.githubusercontent.com/jardelnino-rgb/variaveis-do-mundo-publico/<sha do commit>/videos/<pasta>/video.mp4`. Confira com curl que dá 200.
+8. Agende no Metricool (createScheduledPost) para **18:00 do mesmo dia**, nas 4 redes, igual ao post do Papai Noel:
+   facebookData `{"type":"REEL"}`; instagramData `{"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}`;
+   tiktokData `{"privacyOption":"PUBLIC_TO_EVERYONE","title":"<pergunta> <emoji>","isAigc":true}`;
+   youtubeData `{"title":"<pergunta> <emoji> #curiosidades","type":"short","privacy":"public","tags":[...],"category":"EDUCATION","madeForKids":false,"isAiGeneratedContent":true}`.
+   Legenda: resumo curto, pergunta para comentar, "Segue para mais curiosidades!" e 5 hashtags (#curiosidades #vocesabia + 3 do tema).
+9. Acrescente uma linha em `temas-feitos.txt` (`AAAA-MM-DD | tema`), commit e push.
+10. Antes de agendar, veja com getScheduledPosts se já existe vídeo no mesmo dia; se existir, não agende outro.
+
+Se um passo falhar (voz, GitHub, Metricool), pare e escreva no resumo final o que falhou. Não agende vídeo quebrado.

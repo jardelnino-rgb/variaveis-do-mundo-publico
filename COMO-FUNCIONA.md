@@ -41,4 +41,4 @@ Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. V�
 - 21/12: carrosséis do céu e da Lua; vídeo do solstício às 18h
 - 23/12: vídeo do Papai Noel às 18h (primeiro feito 100% na nuvem)
 - 25/12 e 27/12: vídeos das 18h pelo Metricool nas 4 redes
-- 22/12 em diante: 3 vídeos por dia pelo Buffer
+- 21/12 em diante: 3 vídeos por dia pelo Buffer (21/12 só o das 21h, porque o das 18h é o solstício no Metricool)

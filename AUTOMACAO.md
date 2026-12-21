@@ -28,6 +28,36 @@ Visual: no `cenas.json` use o formato com configurações e escolha valores dife
 Dica: `contagem` combina com `top3`; `mapa` com lugares e países; `cartao` com `linha-do-tempo`; `trilha: misterio` com `mito` e `e-se`.
 Para conferir o visual antes de renderizar tudo: `python3 ferramentas/render.py videos/<pasta> --previa 3,30,60` (gera PNGs; apague depois).
 
+## Regras das redes (o objetivo é monetizar: nunca arrisque o canal)
+Siga as Diretrizes da Comunidade e as regras de monetização de **YouTube (Programa de Parcerias)**, **TikTok (Creator Rewards)** e **Meta (Instagram e Facebook)**. Na dúvida, não publique.
+
+**Conteúdo original (o mais importante para monetizar)**
+- Roteiro escrito do zero, com suas palavras e uma explicação própria. Nunca copie texto de site, vídeo ou post; nunca leia notícia em voz alta.
+- Nunca use vídeo, imagem, música ou áudio de outra pessoa, nem trechos de filme, série, jogo ou TV. Só o que o `render.py` gera (emojis, formas, texto, trilha sintetizada) e a voz da ElevenLabs.
+- Nada de logos ou personagens de marcas/filmes no visual. Citar o nome em contexto informativo pode; usar como imagem, não.
+- Cada vídeo precisa trazer valor educativo real: explicar o porquê, não só listar fatos. Variar formato e visual (seção acima) evita a regra de "conteúdo repetitivo/produzido em massa".
+
+**Verdade e segurança**
+- Só fatos confirmados em fontes confiáveis. Nada de desinformação, teorias da conspiração ou "ciência" duvidosa.
+- Proibido: saúde com conselho ou promessa de cura, dieta, remédios; política, eleições, religião; violência, armas, drogas, álcool, apostas; tragédias com vítimas; sexo; crimes; pessoas reais em situação negativa; desafios perigosos; qualquer coisa que uma criança possa imitar e se machucar.
+- Nada de medo ou alarme falso ("o mundo vai acabar", "cuidado, isso mata").
+
+**Título, legenda e capa honestos**
+- O título e o gancho têm que ser respondidos no vídeo. Nada de caça-clique enganoso.
+- Sem "isca de engajamento": nunca "curta se...", "comenta SIM", "marque 3 amigos", "compartilhe ou...". Pode fazer uma pergunta genuína sobre o tema.
+- 3 a 5 hashtags relevantes; nada de hashtags em alta sem relação com o vídeo.
+- Legenda diferente em cada vídeo (não repita o mesmo texto).
+
+**Rótulos de IA (obrigatórios)**
+- Sempre marcar: instagramData.isAiGenerated = true, tiktokData.isAigc = true, youtubeData.isAiGeneratedContent = true.
+- youtubeData.madeForKids = false (o canal é para público geral, não infantil).
+
+**Quantidade**
+- No máximo 1 vídeo por dia de automação. Não poste o mesmo vídeo duas vezes na mesma rede.
+
+**Checagem antes de agendar (passo obrigatório)**
+Antes do passo de agendar, responda para si: o roteiro é original? Os fatos estão confirmados? Algum tema proibido? Título honesto? Sem isca de engajamento? Rótulos de IA marcados? Se qualquer resposta for ruim, corrija; se não der para corrigir, não agende e explique no resumo.
+
 ## Passos
 0. Se `temas-feitos.txt` já tiver uma linha de **vídeo** (sem "(carrossel)") com a data de hoje, pare: o vídeo de hoje já existe.
 1. **Siga o que está em alta.** Use a pesquisa na web (WebSearch) para ver o que o Brasil está procurando e comentando nesta semana: assuntos em alta no Google Trends Brasil, notícias de ciência, espaço, natureza, tecnologia e história, datas e eventos do momento (feriados, fenômenos no céu, estações, esportes, lançamentos, filmes e séries populares), e trends de curiosidades no TikTok e YouTube Shorts.
@@ -48,7 +78,7 @@ Para conferir o visual antes de renderizar tudo: `python3 ferramentas/render.py 
    facebookData `{"type":"REEL"}`; instagramData `{"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}`;
    tiktokData `{"privacyOption":"PUBLIC_TO_EVERYONE","title":"<pergunta> <emoji>","isAigc":true}`;
    youtubeData `{"title":"<pergunta> <emoji> #curiosidades","type":"short","privacy":"public","tags":[...],"category":"EDUCATION","madeForKids":false,"isAiGeneratedContent":true}`.
-   Legenda: resumo curto, pergunta para comentar, "Segue para mais curiosidades!" e 5 hashtags (#curiosidades #vocesabia + 3 do tema).
+   Legenda: resumo curto com outras palavras (não copie o roteiro), uma pergunta genuína sobre o tema, um convite simples para seguir (varie a frase) e 3 a 5 hashtags (#curiosidades #vocesabia + 1 a 3 do tema).
 9. Acrescente uma linha em `temas-feitos.txt` (`AAAA-MM-DD | tema | formato | estilo/fundo/legenda/transicao/trilha`), commit e push.
 10. Antes de agendar, veja com getScheduledPosts se já existe vídeo no mesmo dia; se existir, não agende outro.
 

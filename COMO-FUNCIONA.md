@@ -10,28 +10,28 @@ Nada aqui depende do PC. O PC pode ficar desligado.
 | Temas já feitos (para não repetir) | `temas-feitos.txt` |
 | Tema anunciado para o próximo vídeo | `proximo-tema.txt` |
 | Foto de perfil | `identidade/foto-perfil-variaveis-do-mundo.png` |
-| Agendamento e publicação | Metricool, marca "Variáveis do Mundo" (brand 9100748, fuso America/Sao_Paulo) |
-| Voz (Liam, ElevenLabs) | Chave guardada no ambiente da nuvem do Claude (não fica no GitHub) |
+| Agendamento e publicação | Buffer (TikTok, YouTube e Instagram) e Metricool (Facebook), fuso America/Sao_Paulo |
+| Voz (Liam, ElevenLabs) | Conector da ElevenLabs na tarefa programada (não fica no GitHub) |
 
 ## Redes
 TikTok @variaveis_do_mundo · Instagram @variaveis_do_mundo · YouTube "Variáveis do Mundo" · Facebook Página "Variáveis do Mundo".
 
-## Tarefas programadas (claude.ai/code/routines)
+## Tarefas programadas
 | Tarefa | Quando | O que faz |
 |---|---|---|
-| Variáveis do Mundo: vídeo a cada 2 dias | Dias ímpares, 13h38 | Pesquisa o que está em alta, escreve, gera a voz, monta o vídeo, envia ao GitHub e agenda às 18h nas 4 redes. Notifica no celular. |
-| Variáveis do Mundo: aviso de vídeo publicado | Dias ímpares, 18h15 | Confere no Metricool se o vídeo saiu e manda os links no celular. |
+| Variáveis do Mundo: 3 vídeos por dia | Todo dia, 9h, 15h e 18h | Cada rodada faz um vídeo (12h curto, 18h longo, 21h curto) e agenda no Buffer; o das 18h vai ao Facebook pelo Metricool em dia par. |
+| Variáveis do Mundo: aviso do dia | Todo dia, 21h30 | Manda os links dos vídeos do dia no celular. |
 
-As duas precisam do conector **Metricool** marcado na página da tarefa (Editar → Connectors → Metricool → Salvar).
-Sem ele, o vídeo fica pronto aqui no GitHub, mas é preciso pedir ao Claude para agendar.
+A tarefa precisa dos conectores ElevenLabs, Buffer e Metricool.
 
 ## Identidade
 Azul-escuro `#081430` / `#123066` com amarelo `#FFCC00`, fonte Montserrat, globo com ponto de interrogação.
-Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. Vídeos de 1min05 a 1min15, gancho nos 2 primeiros segundos e anúncio do próximo vídeo no fim (veja `AUTOMACAO.md`).
+Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. Vídeo das 18h de 1min05 a 1min15, os de 12h e 21h de 30 a 40 s, gancho nos 2 primeiros segundos e anúncio do próximo vídeo no fim (veja `AUTOMACAO.md`).
 
 ## Limites e cuidados
-- Metricool grátis: 20 posts por mês. Um vídeo a cada 2 dias dá cerca de 15. Por isso a automação só faz vídeos (sem carrossel/story).
-- ElevenLabs: 40 mil caracteres por mês; cada vídeo gasta cerca de 1.200.
+- Buffer grátis: 3 canais e até 10 posts agendados ao mesmo tempo. Cada rodada agenda só o próprio horário, então a fila fica pequena.
+- Metricool grátis: 20 posts por mês, cada rede conta 1. Só o Facebook, em dia par (cerca de 15).
+- ElevenLabs: 40 mil créditos por mês. Um dia (1 longo + 2 curtos) gasta cerca de 1.000 com o desconto atual do conector; sem o desconto, cerca de 2.000, e aí não cabe. A tarefa confere o saldo antes de cada voz.
 - Se a automação antiga do PC (Editor 24h) for ligada de novo, desligue-a no painel para não sair vídeo duplicado.
 - Monetização: veja as regras em `AUTOMACAO.md`. Requisitos aproximados: YouTube 1.000 inscritos + 10 milhões de views em Shorts (90 dias); TikTok 10 mil seguidores + 100 mil views (30 dias).
 
@@ -40,4 +40,5 @@ Tom: curiosidades que explicam o mundo, leve e animado, português do Brasil. V�
 - 20/12: lançamento, carrossel "3 animais que mudam de cor", vídeo do flamingo (4 redes), post do mel
 - 21/12: carrosséis do céu e da Lua; vídeo do solstício às 18h
 - 23/12: vídeo do Papai Noel às 18h (primeiro feito 100% na nuvem)
-- 25/12 em diante: automação na nuvem
+- 25/12 e 27/12: vídeos das 18h pelo Metricool nas 4 redes
+- 22/12 em diante: 3 vídeos por dia pelo Buffer

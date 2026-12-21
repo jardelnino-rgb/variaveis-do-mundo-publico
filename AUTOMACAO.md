@@ -1,14 +1,24 @@
-# Automação na nuvem: um vídeo a cada 2 dias
+# Automação na nuvem: 3 vídeos por dia
 
-A tarefa programada segue estes passos. Tudo roda na nuvem; o PC pode estar desligado.
+A tarefa programada roda 3 vezes por dia (9h, 15h e 18h, fuso America/Sao_Paulo) e cada rodada faz **um** vídeo, seguindo estes passos. Tudo roda na nuvem; o PC pode estar desligado.
 
 ## Canal
 - **Variáveis do Mundo**: curiosidades que explicam o mundo (ciência, história, natureza, corpo humano, espaço, animais, comida, datas do momento).
 - Português do Brasil, tom leve e animado. Público geral; nada de política, religião, tragédia, saúde com conselho médico ou tema polêmico.
-- Metricool: brand `9100748`, fuso `America/Sao_Paulo`, redes facebook, instagram, tiktok, youtube.
+- Buffer (organização `6b29209370e6287f0d70881a`, fuso `America/Sao_Paulo`): TikTok `6b29230801be4a856c9b46c2`, YouTube `6b2927ce01be4a856c9bac95` e Instagram quando aparecer em `list_channels`. Plano grátis: no máximo 10 posts agendados ao mesmo tempo.
+- Metricool: brand `9100748`, fuso `America/Sao_Paulo`. Plano grátis: 20 publicações por mês, cada rede conta 1. Por isso o Metricool só leva o vídeo das 18h ao **Facebook, em dia par** (uns 15 por mês).
+
+## Horários
+| Rodada | Vídeo | Tipo | Roteiro | Cenas |
+|---|---|---|---|---|
+| 9h | 12:00 | curto | 420 a 500 caracteres (30 a 40 s) | 6 a 9 |
+| 15h | 18:00 | longo | 900 a 1.000 caracteres (65 a 75 s, **mais de 1 minuto**) | 12 a 16 |
+| 18h | 21:00 | curto | 420 a 500 caracteres (30 a 40 s) | 6 a 9 |
+
+O vídeo longo é o que conta para monetizar no TikTok (precisa passar de 1 minuto). Os curtos seguem todas as outras regras.
 
 ## Variar sempre (para não parecer conteúdo repetitivo)
-Cada vídeo tem que ser diferente do anterior **no formato do roteiro e no visual**. Veja em `temas-feitos.txt` o formato e o estilo dos 3 últimos vídeos e **não repita** nenhum dos 2 últimos.
+Cada vídeo tem que ser diferente do anterior **no formato do roteiro e no visual**. Veja em `temas-feitos.txt` o formato e o estilo dos 3 últimos vídeos (de qualquer horário) e **não repita** nenhum dos 2 últimos.
 
 Formatos de roteiro (escolha um):
 - `pergunta`: pergunta curiosa → explicação em passos → fato surpresa no fim.
@@ -22,7 +32,7 @@ Varie também o gancho (pergunta, número chocante, "você está fazendo isso er
 ## Para ganhar seguidores (vale para todo vídeo)
 - **Gancho nos 2 primeiros segundos**: a 1ª frase já entrega o fato surpresa ou a pergunta, em até 10 palavras, sem aquecimento ("Você já ouviu...", "Hoje vamos falar de..."). Ex.: "O Papai Noel já era vermelho antes da Coca-Cola." O título da 1ª cena mostra a mesma ideia, escrita.
 - **Ritmo**: uma cena nova a cada 4 a 6 segundos. Nada de tela parada por muito tempo; cada frase traz um fato ou explica um porquê, sem enrolação.
-- **Motivo para seguir**: o fim anuncia o próximo vídeo ("No próximo vídeo: por que..."), com o tema gravado em `proximo-tema.txt`. O anúncio tem que ser verdade: o vídeo seguinte é sobre esse tema.
+- **Motivo para seguir**: o fim anuncia o próximo vídeo (o do próximo horário) ("No próximo vídeo: por que..."), com o tema gravado em `proximo-tema.txt`. O anúncio tem que ser verdade: o vídeo seguinte é sobre esse tema.
 - **Séries com nome**: cada formato tem um nome fixo, mostrado no `sub` da 1ª cena para quem assiste reconhecer e voltar:
   `pergunta` → "POR QUÊ?" · `mito` → "MITO OU VERDADE?" · `top3` → "3 COISAS QUE VOCÊ NÃO SABIA" · `linha-do-tempo` → "DE ONDE VEIO?" · `e-se` → "E SE...?" · `comparacao` → "EXTREMOS DO MUNDO".
 
@@ -56,39 +66,42 @@ Siga as Diretrizes da Comunidade e as regras de monetização de **YouTube (Prog
 - Legenda diferente em cada vídeo (não repita o mesmo texto).
 
 **Rótulos de IA (obrigatórios)**
-- Sempre marcar: instagramData.isAiGenerated = true, tiktokData.isAigc = true, youtubeData.isAiGeneratedContent = true.
-- youtubeData.madeForKids = false (o canal é para público geral, não infantil).
+- Buffer: metadata.tiktok.isAiGenerated = true, metadata.instagram.isAiGenerated = true, metadata.youtube.isAiGenerated = true.
+- Metricool: instagramData.isAiGenerated = true, tiktokData.isAigc = true, youtubeData.isAiGeneratedContent = true.
+- YouTube madeForKids = false (o canal é para público geral, não infantil).
 
 **Quantidade**
-- No máximo 1 vídeo por dia de automação. Não poste o mesmo vídeo duas vezes na mesma rede.
+- No máximo 1 vídeo por horário (12h, 18h e 21h), ou seja 3 por dia. Não poste o mesmo vídeo duas vezes na mesma rede.
 
 **Checagem antes de agendar (passo obrigatório)**
 Antes do passo de agendar, responda para si: o roteiro é original? Os fatos estão confirmados? Algum tema proibido? Título honesto? Sem isca de engajamento? Rótulos de IA marcados? Se qualquer resposta for ruim, corrija; se não der para corrigir, não agende e explique no resumo.
 
 ## Passos
-0. Se `temas-feitos.txt` já tiver uma linha de **vídeo** (sem "(carrossel)") com a data de hoje, pare: o vídeo de hoje já existe.
+0. Descubra o horário desta rodada (9h → 12:00, 15h → 18:00, 18h → 21:00). Com `list_posts` do Buffer veja se já existe post agendado ou enviado nesse horário de hoje no TikTok ou no YouTube; com `getScheduledPosts` do Metricool veja se já existe vídeo nesse horário de hoje. Se existir em qualquer um, pare: esse vídeo já existe.
 1. **Siga o que está em alta.** Use a pesquisa na web (WebSearch) para ver o que o Brasil está procurando e comentando nesta semana: assuntos em alta no Google Trends Brasil, notícias de ciência, espaço, natureza, tecnologia e história, datas e eventos do momento (feriados, fenômenos no céu, estações, esportes, lançamentos, filmes e séries populares), e trends de curiosidades no TikTok e YouTube Shorts.
    - Transforme o assunto em alta numa **curiosidade que explica o mundo** (ex.: virou notícia um terremoto → "Por que a terra treme?"; filme de dinossauro em alta → "Como sabemos a cor dos dinossauros?").
    - Fora do estilo do canal, descarte: política, religião, crimes, tragédias com vítimas, fofoca de famosos, saúde com conselho médico, apostas.
    - Confira em `temas-feitos.txt` que o tema não foi feito. Se nada em alta servir, use uma curiosidade forte e atemporal.
    - Confirme os fatos em pelo menos 2 fontes confiáveis. Anote no resumo final o que estava em alta e por que escolheu o tema.
-   - **Tema prometido**: se `proximo-tema.txt` tiver uma linha com a data de hoje, esse é o tema de hoje (foi anunciado no vídeo anterior). Confira os fatos normalmente. Só troque se ele cair numa regra proibida ou os fatos não se confirmarem, e explique no resumo.
-   - **Tema do próximo vídeo**: escolha também, com as mesmas regras, o tema do vídeo de daqui a 2 dias (diferente do de hoje e dos já feitos). Ele vai no fim do roteiro e no passo 9.
-2. Crie `videos/AAAA-MM-DD-tema-curto/roteiro.txt` (data = dia da publicação):
-   - 900 a 1.000 caracteres (narração de uns 65 a 75 segundos; **tem que passar de 1 minuto**). Corte enrolação.
-   - 1ª frase: o gancho direto (veja "Para ganhar seguidores"). Penúltima: pergunta genuína para comentar. Última: anúncio do próximo vídeo + convite para seguir, por exemplo "No próximo vídeo: por que o mar é salgado. Segue o Variáveis do Mundo pra não perder!" (varie a frase).
+   - **Tema prometido**: se `proximo-tema.txt` tiver a data e o horário desta rodada, esse é o tema (foi anunciado no vídeo anterior). Confira os fatos normalmente. Só troque se ele cair numa regra proibida ou os fatos não se confirmarem, e explique no resumo.
+   - **Tema do próximo vídeo**: escolha também, com as mesmas regras, o tema do próximo horário (diferente do de hoje e dos já feitos). Ele vai no fim do roteiro e no passo 9.
+2. Crie `videos/AAAA-MM-DD-HHh-tema-curto/roteiro.txt` (data e horário da publicação):
+   - Tamanho pela tabela de Horários. Corte enrolação.
+   - 1ª frase: o gancho direto (veja "Para ganhar seguidores"). Penúltima: pergunta genuína para comentar. Última: anúncio do próximo vídeo + convite para seguir (varie a frase).
    - Números por extenso quando soarem melhor falados. Só fatos que você tem certeza; na dúvida, corte.
-3. `python3 ferramentas/voz.py videos/<pasta>` → `voz.mp3` e `align.json`. Confira a duração com ffprobe (mínimo 62 s, ideal até 75 s); se ficar curto, aumente o roteiro e gere de novo.
-4. Crie `videos/<pasta>/cenas.json` (12 a 16 cenas, uma nova a cada 4 a 6 segundos; a 1ª com o gancho no `titulo` e o nome da série no `sub`). Cada `inicio` é um trecho **exato** do roteiro onde a cena começa; a primeira começa no início do texto. Campos: `emoji` (um só), `titulo` (CAIXA ALTA, curto), `sub` (opcional), `size` (opcional). Veja o exemplo em `videos/2026-12-23-papai-noel/`.
+3. **Voz.** Antes, veja com `account_get_usage` da ElevenLabs quanto sobra (character_limit menos character_count). Se sobrar menos de 1.500, não gere voz: pare e diga no resumo que os créditos acabaram.
+   Gere com `creative_generate_speech` do conector da ElevenLabs, voz `TX3LPaxmHKxFdv7VOQHJ`, modelo `eleven_multilingual_v2`, `generations_count` 1, texto exato do `roteiro.txt`. **Uma chamada só**: nunca repita para tentar de novo (cada chamada gasta créditos). Baixe pelo `fallback_download_url` para `voz.mp3` e rode `python3 ferramentas/alinhar.py videos/<pasta>` para criar `align.json`. Confira a duração com ffprobe (longo: mínimo 62 s; curto: 28 a 45 s). Se ficar fora, siga mesmo assim e diga no resumo.
+4. Crie `videos/<pasta>/cenas.json` (número de cenas pela tabela, uma nova a cada 4 a 6 segundos; a 1ª com o gancho no `titulo` e o nome da série no `sub`). Cada `inicio` é um trecho **exato** do roteiro onde a cena começa; a primeira começa no início do texto. Campos: `emoji` (um só), `titulo` (CAIXA ALTA, curto), `sub` (opcional), `size` (opcional). Veja o exemplo em `videos/2026-12-23-papai-noel/`.
 5. `python3 ferramentas/render.py videos/<pasta>` → `video.mp4`. Tire 3–4 quadros com ffmpeg e olhe se títulos, legenda e emojis estão certos.
 6. Não envie `voz.mp3`, `align.json` nem `previa_*.png` (o `.gitignore` já ignora). `git add`, commit e `git push` na `main`.
 7. Link do vídeo: `https://raw.githubusercontent.com/jardelnino-rgb/variaveis-do-mundo-publico/<sha do commit>/videos/<pasta>/video.mp4`. Confira com curl que dá 200.
-8. Agende no Metricool (createScheduledPost) para **18:00 do mesmo dia**, nas 4 redes, igual ao post do Papai Noel:
-   facebookData `{"type":"REEL"}`; instagramData `{"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}`;
-   tiktokData `{"privacyOption":"PUBLIC_TO_EVERYONE","title":"<pergunta> <emoji>","isAigc":true}`;
-   youtubeData `{"title":"<pergunta> <emoji> #curiosidades","type":"short","privacy":"public","tags":[...],"category":"EDUCATION","madeForKids":false,"isAiGeneratedContent":true}`.
+8. **Agende no Buffer** para o horário desta rodada (de hoje, com `-03:00`). `upload_asset` com o link do vídeo, espere ficar pronto (`list_assets`), depois `create_post` com `mode` customScheduled e `schedulingType` automatic em cada canal:
+   - TikTok: `metadata.tiktok {"title":"<pergunta> <emoji>","isAiGenerated":true}`.
+   - YouTube: `metadata.youtube {"type":"short","title":"<pergunta> <emoji> #curiosidades","categoryId":"27","privacy":"public","madeForKids":false,"isAiGenerated":true}`.
+   - Instagram (só se o canal existir): `metadata.instagram {"type":"reel","shouldShareToFeed":true,"isAiGenerated":true}`.
+   - Se o Buffer já tiver 9 ou mais posts agendados, não agende: diga no resumo. Leia cada post de volta com `get_post`.
+   - **Facebook pelo Metricool**: só no vídeo das 18:00 e só em dia par. `createScheduledPost` só com facebook, `facebookData {"type":"REEL"}`, 18:00.
    Legenda: 1ª linha com o gancho, resumo curto com outras palavras (não copie o roteiro), uma pergunta genuína sobre o tema, um convite simples para seguir que pode citar o próximo tema (varie a frase) e 3 a 5 hashtags (#curiosidades #vocesabia + 1 a 3 do tema).
-9. Acrescente uma linha em `temas-feitos.txt` (`AAAA-MM-DD | tema | formato | estilo/fundo/legenda/transicao/trilha`) e troque todo o conteúdo de `proximo-tema.txt` por uma linha `AAAA-MM-DD | tema` com a data do próximo vídeo (hoje + 2 dias) e o tema anunciado no fim do roteiro. Commit e push.
-10. Antes de agendar, veja com getScheduledPosts se já existe vídeo no mesmo dia; se existir, não agende outro.
+9. Acrescente uma linha em `temas-feitos.txt` (`AAAA-MM-DD HHh | tema | formato | estilo/fundo/legenda/transicao/trilha`) e troque todo o conteúdo de `proximo-tema.txt` por uma linha `AAAA-MM-DD HHh | tema` com a data e o horário do próximo vídeo e o tema anunciado no fim do roteiro. Commit e push.
 
-Se um passo falhar (voz, GitHub, Metricool), pare e escreva no resumo final o que falhou. Não agende vídeo quebrado.
+Se um passo falhar (voz, GitHub, Buffer, Metricool), pare e escreva no resumo final o que falhou. Não agende vídeo quebrado.

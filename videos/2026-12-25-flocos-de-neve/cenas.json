@@ -1,0 +1,75 @@
+{
+ "estilo": "cartao",
+ "fundo": "noite",
+ "legenda": "destaque",
+ "transicao": "zoom",
+ "trilha": "misterio",
+ "cenas": [
+  {
+   "inicio": "Você já ouviu",
+   "emoji": "❄️",
+   "titulo": "DOIS FLOCOS DE NEVE IGUAIS?",
+   "sub": "É verdade... quase"
+  },
+  {
+   "inicio": "Tudo começa",
+   "emoji": "☁️",
+   "titulo": "NUMA NUVEM GELADA",
+   "sub": "O vapor congela em volta de um grão de poeira"
+  },
+  {
+   "inicio": "Por isso todo floco",
+   "emoji": "6️⃣",
+   "titulo": "SEMPRE SEIS PONTAS",
+   "sub": "As moléculas de água se encaixam em seis lados"
+  },
+  {
+   "inicio": "Enquanto cai",
+   "emoji": "🌡️",
+   "titulo": "CADA GRAU MUDA TUDO",
+   "sub": "Temperatura e umidade decidem o desenho"
+  },
+  {
+   "inicio": "Perto de dois graus",
+   "emoji": "⭐",
+   "titulo": "PLACAS, AGULHAS, ESTRELAS",
+   "sub": "-2 °C, -5 °C e -15 °C: cada temperatura, um formato"
+  },
+  {
+   "inicio": "Cada floco faz",
+   "emoji": "🧭",
+   "titulo": "CADA FLOCO, UMA HISTÓRIA",
+   "sub": "O caminho fica desenhado nos braços"
+  },
+  {
+   "inicio": "E as contas",
+   "emoji": "🔢",
+   "titulo": "1 BILHÃO DE BILHÕES",
+   "sub": "de moléculas de água num floco pequeno"
+  },
+  {
+   "inicio": "Num floco cheio",
+   "emoji": "🌌",
+   "titulo": "MAIS QUE OS ÁTOMOS DO UNIVERSO",
+   "sub": "É o número de desenhos possíveis"
+  },
+  {
+   "inicio": "Agora, a parte",
+   "emoji": "🔬",
+   "titulo": "O \"QUASE\"",
+   "sub": "Cristais bem simples podem sair gêmeos"
+  },
+  {
+   "inicio": "E mais uma",
+   "emoji": "🤍",
+   "titulo": "POR QUE A NEVE É BRANCA?",
+   "sub": "A luz se espalha nas faces dos cristais"
+  },
+  {
+   "inicio": "E você, já viu",
+   "emoji": "💬",
+   "titulo": "VOCÊ JÁ VIU NEVE?",
+   "sub": "Segue @variaveis_do_mundo"
+  }
+ ]
+}

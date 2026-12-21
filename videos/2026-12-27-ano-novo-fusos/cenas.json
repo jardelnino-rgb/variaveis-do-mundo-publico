@@ -1,0 +1,79 @@
+{
+ "estilo": "mapa",
+ "fundo": "oceano",
+ "legenda": "contorno",
+ "transicao": "deslizar",
+ "trilha": "alegre",
+ "cenas": [
+  {
+   "inicio": "Sabia que",
+   "emoji": "🎆",
+   "titulo": "O ANO NOVO NÃO CHEGA JUNTO",
+   "sub": "Do primeiro ao último lugar: 25 horas"
+  },
+  {
+   "inicio": "O motivo é",
+   "emoji": "🌍",
+   "titulo": "CULPA DO FUSO HORÁRIO",
+   "sub": "A meia-noite vai passando aos poucos"
+  },
+  {
+   "inicio": "Por isso o mundo",
+   "emoji": "🕰️",
+   "titulo": "38 HORÁRIOS DIFERENTES",
+   "sub": "Alguns com meia hora ou 45 minutos de diferença"
+  },
+  {
+   "inicio": "O primeiro lugar",
+   "emoji": "🏝️",
+   "titulo": "1º: KIRITIMATI",
+   "sub": "Ilha de Kiribati, no meio do Pacífico"
+  },
+  {
+   "inicio": "O nome em inglês",
+   "emoji": "🎄",
+   "titulo": "A ILHA DO NATAL",
+   "sub": "Em inglês: Christmas Island"
+  },
+  {
+   "inicio": "Quando dá meia-noite",
+   "emoji": "⏰",
+   "titulo": "7H DO DIA 31 EM BRASÍLIA",
+   "sub": "Lá já é 2027"
+  },
+  {
+   "inicio": "E os últimos",
+   "emoji": "🌅",
+   "titulo": "ÚLTIMOS: SAMOA AMERICANA E NIUE",
+   "sub": "Só viram o ano às 8h do dia 1º, horário de Brasília"
+  },
+  {
+   "inicio": "E no Brasil",
+   "emoji": "🇧🇷",
+   "titulo": "4 FUSOS NO BRASIL"
+  },
+  {
+   "inicio": "Fernando de Noronha",
+   "emoji": "🐬",
+   "titulo": "NORONHA VIRA PRIMEIRO",
+   "sub": "Uma hora antes de Brasília"
+  },
+  {
+   "inicio": "O Acre é o último",
+   "emoji": "🌳",
+   "titulo": "ACRE VIRA POR ÚLTIMO",
+   "sub": "Três horas depois de Noronha"
+  },
+  {
+   "inicio": "Ou seja",
+   "emoji": "🥳",
+   "titulo": "VÁRIAS VIRADAS NA MESMA NOITE"
+  },
+  {
+   "inicio": "E você, vai virar",
+   "emoji": "💬",
+   "titulo": "EM QUAL FUSO VOCÊ VAI VIRAR?",
+   "sub": "Segue @variaveis_do_mundo"
+  }
+ ]
+}

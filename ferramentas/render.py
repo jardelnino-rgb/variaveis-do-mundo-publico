@@ -283,7 +283,7 @@ music = ("aevalsrc='" + "+".join(f"{a}*sin(2*PI*{f}*t)*(0.55+0.45*sin(2*PI*{m}*t
          zip([0.05, 0.04, 0.035, 0.03], fr, [0.1, 0.13, 0.07, 0.09])) + f"':s=44100:d={total}")
 cmd = ["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
        "-i", os.path.join(D, "voz.mp3"), "-f", "lavfi", "-i", music,
-       "-filter_complex", "[2:a]lowpass=f=900,volume=0.55,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=1.5[m];[1:a]apad[v];[v][m]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-14:TP=-1.5[a]" % (total - 1.5),
+       "-filter_complex", "[2:a]lowpass=f=900,volume=0.55,afade=t=in:d=1.5,afade=t=out:st=%.2f:d=1.5[m];[1:a]apad[v];[v][m]amix=inputs=2:duration=shortest:normalize=0,loudnorm=I=-14:TP=-1.5,aresample=48000,pan=stereo|c0=c0|c1=c0[a]" % (total - 1.5),
        "-map", "0:v", "-map", "[a]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
        "-c:a", "aac", "-b:a", "160k", "-t", f"{total}", "-movflags", "+faststart", out]
 pr = subprocess.Popen(cmd, stdin=subprocess.PIPE)

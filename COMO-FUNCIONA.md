@@ -5,10 +5,11 @@ Nada aqui depende do PC. O PC pode ficar desligado.
 ## Onde está cada coisa
 | O quê | Onde |
 |---|---|
-| Vídeos, roteiros, ferramentas, regras | Este repositório (GitHub, público) |
+| Ferramentas e regras | Este repositório (GitHub, público; a tarefa só lê, não grava) |
+| Vídeos novos (a partir de 21/12) | Pasta do projeto no Claude (`/mnt/project-files/variaveis-do-mundo/videos/`) e no Buffer |
 | Passo a passo da automação e regras das redes | `AUTOMACAO.md` |
-| Temas já feitos (para não repetir) | `temas-feitos.txt` |
-| Tema anunciado para o próximo vídeo | `proximo-tema.txt` |
+| Temas já feitos (para não repetir) | Posts do Buffer; os antigos em `temas-feitos.txt` |
+| Tema anunciado para o próximo vídeo | Linha `Próximo vídeo:` na legenda do último post |
 | Foto de perfil | `identidade/foto-perfil-variaveis-do-mundo.png` |
 | Agendamento e publicação | Buffer (TikTok e YouTube) e Metricool (Instagram), fuso America/Sao_Paulo |
 | Voz (ElevenLabs, 5 vozes revezando: Lucas, Joelma, Brian, Maria e Liam) | Conector da ElevenLabs na tarefa programada; regra em `AUTOMACAO.md` (seção Vozes) |

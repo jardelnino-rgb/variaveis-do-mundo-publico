@@ -11,7 +11,7 @@ Nada aqui depende do PC. O PC pode ficar desligado.
 | Tema anunciado para o próximo vídeo | `proximo-tema.txt` |
 | Foto de perfil | `identidade/foto-perfil-variaveis-do-mundo.png` |
 | Agendamento e publicação | Buffer (TikTok e YouTube) e Metricool (Instagram), fuso America/Sao_Paulo |
-| Voz (Liam, ElevenLabs) | Conector da ElevenLabs na tarefa programada (não fica no GitHub) |
+| Voz (ElevenLabs, 5 vozes revezando: Lucas, Joelma, Brian, Maria e Liam) | Conector da ElevenLabs na tarefa programada; regra em `AUTOMACAO.md` (seção Vozes) |
 
 ## Redes
 TikTok @variaveis_do_mundo · Instagram @variaveis_do_mundo · YouTube "Variáveis do Mundo" · Facebook Página "Variáveis do Mundo".

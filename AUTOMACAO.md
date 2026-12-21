@@ -90,6 +90,20 @@ Siga as Diretrizes da Comunidade e as regras de monetização de **YouTube (Prog
 **Checagem antes de agendar (passo obrigatório)**
 Antes do passo de agendar, responda para si: o roteiro é original? Os fatos estão confirmados? Algum tema proibido? Título honesto? Sem isca de engajamento? Rótulos de IA marcados? Se qualquer resposta for ruim, corrija; se não der para corrigir, não agende e explique no resumo.
 
+## Vozes (uma por vídeo, revezando)
+Para não soar repetitivo, cada vídeo usa uma voz diferente do anterior. Todas são vozes prontas da ElevenLabs (sem clonar) e custam o mesmo que a de antes.
+
+| Ordem | Nome | voice_id | Jeito |
+|---|---|---|---|
+| 1 | Lucas | `mnIUFMjSQOGLbtmeyxBI` | homem jovem, brasileiro, feito para curiosidades e conteúdo educativo |
+| 2 | Joelma | `BG0ZffZX9WDo5dUnLWCR` | mulher, sotaque paulista, calma e clara, narração educativa |
+| 3 | Brian | `RJeuT9DsnIXyxLZG6HuV` | homem brasileiro, natural, feito para YouTube e redes sociais |
+| 4 | Maria | `2780Xtop6YGtIXFrWSAy` | mulher brasileira, enérgica e clara |
+| 5 | Liam | `TX3LPaxmHKxFdv7VOQHJ` | a voz dos primeiros vídeos |
+
+Regra: leia o campo `voz` da última linha de `temas-feitos.txt` e use a próxima da tabela (depois da 5 volta para a 1). Se a última linha não tiver voz, use a 1. Como são 5 vozes e 4 vídeos por dia, cada horário muda de voz todo dia.
+Se a chamada da voz der erro logo de cara, sem começar a gerar (sem session_ids), use a Liam uma vez e diga no resumo. Se começou a gerar, nunca chame de novo.
+
 ## Passos
 0. Descubra o horário desta rodada (9h → 12:00, 12h → 15:00, 15h → 18:00, 18h → 21:00). Com `list_posts` do Buffer veja se já existe post agendado ou enviado nesse horário de hoje no TikTok ou no YouTube; com `getScheduledPosts` do Metricool veja se já existe vídeo agendado nesse horário de hoje (rascunho, `draft` true, não conta). Se existir em qualquer um, pare: esse vídeo já existe.
 1. **Siga o que está em alta.** Use a pesquisa na web (WebSearch) para ver o que o Brasil está procurando e comentando nesta semana: assuntos em alta no Google Trends Brasil, notícias de ciência, espaço, natureza, tecnologia e história, datas e eventos do momento (feriados, fenômenos no céu, estações, esportes, lançamentos, filmes e séries populares), e trends de curiosidades no TikTok e YouTube Shorts.
@@ -109,7 +123,7 @@ Antes do passo de agendar, responda para si: o roteiro é original? Os fatos est
    - `dias` = dias inteiros depois de hoje até a data de `renova` (sem contar hoje nem o dia da renovação).
    - `reserva` = 3.000 + 1.030 × `dias` + o custo das rodadas que ainda faltam hoje (longo 490, curto 180).
    - Curto: só gere se `saldo` − `custo` ≥ `reserva`. Longo: só gere se `saldo` − `custo` ≥ 3.000. Se não couber, não gere: pare e diga no resumo o saldo e por que parou. Se o `custo` vier perto de 1 crédito por caractere (o desconto acabou), diga isso no resumo.
-   Gere com `creative_generate_speech` do conector da ElevenLabs, voz `TX3LPaxmHKxFdv7VOQHJ`, modelo `eleven_multilingual_v2`, `generations_count` 1, texto exato do `roteiro.txt`. **Uma chamada só**: nunca repita para tentar de novo (cada chamada gasta créditos). Baixe pelo `fallback_download_url` para `voz.mp3` e rode `python3 ferramentas/alinhar.py videos/<pasta>` para criar `align.json`. Confira a duração com ffprobe (longo: mínimo 62 s; curto: 20 a 30 s). Se ficar fora, siga mesmo assim e diga no resumo. Não gere outra voz para corrigir (gasta créditos): no longo, o passo 5 garante o minuto.
+   Gere com `creative_generate_speech` do conector da ElevenLabs, a voz da vez (seção "Vozes"), modelo `eleven_multilingual_v2`, `generations_count` 1, texto exato do `roteiro.txt`. **Uma chamada só**: nunca repita para tentar de novo (cada chamada gasta créditos). Baixe pelo `fallback_download_url` para `voz.mp3` e rode `python3 ferramentas/alinhar.py videos/<pasta>` para criar `align.json`. Confira a duração com ffprobe (longo: mínimo 62 s; curto: 20 a 30 s). Se ficar fora, siga mesmo assim e diga no resumo. Não gere outra voz para corrigir (gasta créditos): no longo, o passo 5 garante o minuto.
 4. Crie `videos/<pasta>/cenas.json` (número de cenas pela tabela, uma nova a cada 3 a 5 segundos; a 1ª com o gancho no `titulo` e o nome da série no `sub`; pelo menos 1 cena com `grafico`, 2 no longo). Cada `inicio` é um trecho **exato** do roteiro onde a cena começa; a primeira começa no início do texto. Campos: `emoji` (um só), `titulo` (CAIXA ALTA, curto), `sub` (opcional), `size` (opcional), `grafico` (opcional, no lugar do emoji). Veja o exemplo em `videos/2026-12-23-papai-noel/`.
 5. `python3 ferramentas/render.py videos/<pasta>` → `video.mp4`. No longo das 18h use `python3 ferramentas/render.py videos/<pasta> --min 61.5` (se a voz for curta, a última cena fica mais tempo e o vídeo passa de 1 minuto, que é o que o TikTok exige para pagar). Confira com ffprobe que o `video.mp4` do longo tem mais de 61 s. Tire 3–4 quadros com ffmpeg (inclua um de cena com gráfico) e olhe se títulos, legenda, emojis e gráficos estão certos.
 6. Não envie `voz.mp3`, `align.json` nem `previa_*.png` (o `.gitignore` já ignora). `git add`, commit e `git push` na `main`.
@@ -122,6 +136,6 @@ Antes do passo de agendar, responda para si: o roteiro é original? Os fatos est
    - **Instagram pelo Metricool**: só no vídeo das 18:00 e só a partir de 2027-01-01. Antes, conte com `getScheduledPosts` (do dia 1 ao último dia do mês) as publicações do mês, uma por rede em cada post; se já forem 20 ou mais, não agende e diga no resumo. `createScheduledPost` só com instagram, `instagramData {"type":"REEL","showReelOnFeed":true,"isAiGenerated":true}`, 18:00, com a pergunta final da legenda também em `firstCommentText` (primeiro comentário).
    Legenda: 1ª linha com o gancho, resumo curto com outras palavras (não copie o roteiro), um convite simples para seguir que pode citar o próximo tema (varie a frase), 3 a 5 hashtags (#curiosidades #vocesabia + 1 a 3 do tema) e, **no fim, uma pergunta para o público comentar**, ligada ao tema e diferente a cada vídeo (ex.: "Qual curiosidade você quer ver amanhã?", "Você já tinha reparado nisso?"). Vale em todos os posts (TikTok, YouTube e Instagram). A pergunta tem que ser genuína, nunca isca ("comenta SIM", "marque um amigo").
    Comentários automáticos e enquetes no TikTok e no YouTube não são possíveis pelo Buffer: não tente.
-9. Acrescente uma linha em `temas-feitos.txt` (`AAAA-MM-DD HHh | tema | formato | estilo/fundo/legenda/transicao/trilha`) e troque todo o conteúdo de `proximo-tema.txt` por uma linha `AAAA-MM-DD HHh | tema` com a data e o horário do próximo vídeo e o tema anunciado no fim do roteiro. Commit e push.
+9. Acrescente uma linha em `temas-feitos.txt` (`AAAA-MM-DD HHh | tema | formato | estilo/fundo/legenda/transicao/trilha | voz`, com o nome da voz usada) e troque todo o conteúdo de `proximo-tema.txt` por uma linha `AAAA-MM-DD HHh | tema` com a data e o horário do próximo vídeo e o tema anunciado no fim do roteiro. Commit e push.
 
 Se um passo falhar (voz, GitHub, Buffer, Metricool), pare e escreva no resumo final o que falhou. Não agende vídeo quebrado.
